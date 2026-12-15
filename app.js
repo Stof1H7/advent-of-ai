@@ -73,7 +73,7 @@
     }
 
     for (var i = 0; i < links.length; i++) {
-      links[i].addEventListener('click', function (e) {
+      links[i].addEventListener('click', function () {
         var href = this.getAttribute('href');
         if (href && href.charAt(0) === '#') {
           setActive(href);
@@ -86,33 +86,11 @@
       });
     }
 
-    // Set initial active based on hash
     if (window.location.hash === '#advent') {
       setActive('#advent');
     } else {
       setActive('#domov');
     }
-
-    // Update active section on scroll (simple)
-    var sections = [
-      { id: 'advent', hash: '#advent' },
-      { id: 'domov', hash: '#domov' }
-    ];
-
-    function onScroll() {
-      var current = '#domov';
-      var advent = document.getElementById('advent');
-      if (advent) {
-        var rect = advent.getBoundingClientRect();
-        if (rect.top <= window.innerHeight * 0.45) {
-          current = '#advent';
-        }
-      }
-      setActive(current);
-    }
-
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
   }
 
   function init() {
