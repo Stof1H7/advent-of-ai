@@ -20,8 +20,8 @@
   --line: rgba(51, 0, 114, 0.14);
   --line-strong: rgba(51, 0, 114, 0.28);
 
-  --font-type: 'Special Elite', 'Courier New', Courier, monospace;
   --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-type: 'Playfair Display', Georgia, 'Times New Roman', serif;
 
   --radius: 4px;
   --transition: 280ms cubic-bezier(0.22, 1, 0.36, 1);
