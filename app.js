@@ -54,7 +54,7 @@
   function initNav() {
     var toggle = document.getElementById('nav-toggle');
     var nav = document.getElementById('site-nav');
-    var links = document.querySelectorAll('.nav-link[href^="#"]');
+    var links = document.querySelectorAll('.site-nav .nav-link');
 
     if (toggle && nav) {
       toggle.addEventListener('click', function () {
@@ -64,19 +64,17 @@
       });
     }
 
-    function setActive(hash) {
+    function setActiveByHref(href) {
       for (var i = 0; i < links.length; i++) {
-        var link = links[i];
-        var match = link.getAttribute('href') === hash;
-        link.classList.toggle('is-active', match);
+        links[i].classList.toggle('is-active', links[i].getAttribute('href') === href);
       }
     }
 
     for (var i = 0; i < links.length; i++) {
       links[i].addEventListener('click', function () {
-        var href = this.getAttribute('href');
-        if (href && href.charAt(0) === '#') {
-          setActive(href);
+        var href = this.getAttribute('href') || '';
+        if (href.charAt(0) === '#') {
+          setActiveByHref(href);
         }
         if (nav) nav.classList.remove('is-open');
         if (toggle) {
@@ -86,10 +84,18 @@
       });
     }
 
-    if (window.location.hash === '#advent') {
-      setActive('#advent');
-    } else {
-      setActive('#domov');
+    // Only force hash-based active state on pages that use in-page hash navigation.
+    var hasHashLinks = false;
+    for (var j = 0; j < links.length; j++) {
+      var h = links[j].getAttribute('href') || '';
+      if (h.charAt(0) === '#') { hasHashLinks = true; break; }
+    }
+    if (hasHashLinks) {
+      if (window.location.hash === '#advent') {
+        setActiveByHref('#advent');
+      } else {
+        setActiveByHref('#domov');
+      }
     }
   }
 

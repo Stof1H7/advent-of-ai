@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Advent of AI – Advent</title>
+  <meta name="description" content="Advent of AI – minihra s úrovněmi a úkoly, které ti pomůžou objevovat AI krok za krokem." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="advent-page">
+  <div class="page-bg" aria-hidden="true">
+    <span class="grain"></span>
+  </div>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="index.html" aria-label="Advent of AI domů">
+        <img src="assets/logo-full.png" alt="Advent of AI" class="brand-logo" />
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" aria-label="Otevřít menu" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle-line"></span>
+        <span class="nav-toggle-line"></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Hlavní menu">
+        <a class="nav-link" href="index.html">Domov</a>
+        <a class="nav-link is-active" href="advent.html" aria-current="page">Advent</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="advent-main" aria-label="Adventní úrovně">
+    <div class="level-viewport" id="level-viewport">
+      <div class="level-track" id="level-track">
+
+        <!-- LEVEL 1 -->
+        <section class="level-slide theme-1 is-active" data-level="1" aria-label="Úroveň 1: První krůčky">
+          <div class="level-inner">
+            <div class="level-head">
+              <p class="level-kicker">
+                <span class="level-kicker-line"></span>
+                <span class="level-kicker-text">Úroveň 1</span>
+              </p>
+              <h1 class="level-title">První <em>krůčky</em></h1>
+              <p class="level-desc">Poznej AI a zkus první jednoduché zadání. Stačí pár vět a dobrá chuť zkoušet nové věci.</p>
+            </div>
+
+            <div class="tasks-grid" aria-label="Úkoly úrovně 1">
+              <button class="task-card" type="button">
+                <span class="task-card-num">01</span>
+                <span class="task-card-name">Úkol 1</span>
+              </button>
+              <button class="task-card" type="button">
+                <span class="task-card-num">02</span>
+                <span class="task-card-name">Úkol 2</span>
+              </button>
+              <button class="task-card" type="button">
+                <span class="task-card-num">03</span>
+                <span class="task-card-name">Úkol 3</span>
+              </button>
+              <button class="task-card" type="button">
+                <span class="task-card-num">04</span>
+                <span class="task-card-name">Úkol 4</span>
+              </button>
+              <button class="task-card" type="button">
+                <span class="task-card-num">05</span>
+                <span class="task-card-name">Úkol 5</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- LEVEL 2 -->
+        <section class="level-slide theme-2" data-level="2" aria-label="Úroveň 2: Jasná zadání">
+          <div class="level-inner">
+            <div class="level-head">
+              <p class="level-kicker">
+                <span class="level-kicker-line"></span>
+                <span class="level-kicker-text">Úroveň 2</span>
+              </p>
+              <h1 class="level-title">Jasná <em>zadání</em></h1>
+              <p class="level-desc">Nauč se dávat AI přesnější instrukce, aby výsledky víc seděly tomu, co opravdu potřebuješ.</p>
+            </div>
+
+            <div class="tasks-grid" aria-label="Úkoly úrovně 2">
+              <button class="task-card" type="button">
+                <span class="task-card-num">01</span>
+                <span class="task-card-name">Úkol 1</span>
+              </button>
+              <button class="task-card" type="button">
+                <span class="task-card-num">02</span>
+                <span class="task-card-name">Úkol 2</span>
+              </button>
+              <button class="task-card" type="button">
+                <span class="task-card-num">03</span>
+                <span class="task-card-name">Úkol 3</span>
+              </button>
+              <button class="task-card" type="button">
+                <span class="task-card-num">04</span>
+                <span class="task-card-name">Úkol 4</span>
+              </button>
+              <button class="task-card" type="button">
+                <span class="task-card-num">05</span>
+                <span class="task-card-name">Úkol 5</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- LEVEL 3 -->
+        <section class="level-slide theme-3" data-level="3" aria-label="Úroveň 3: Tvoje materiály">
+          <div class="level-inner">
+            <div class="level-head">
+              <p class="level-kicker">
+                <span class="level-kicker-line"></span>
+                <span class="level-kicker-text">Úroveň 3</span>
+              </p>
+              <h1 class="level-title">Tvoje <em>materiály</em></h1>
+              <p class="level-desc">Využij to, co už máš. AI ti pomůže předělat, rozšířit nebo upravit tvoje vlastní podklady.</p>
+            </div>
+
+            <div class="tasks-grid" aria-label="Úkoly úrovně 3">
+              <button class="task-card" type="button">
+                <span class="task-card-num">01</span>
+                <span class="task-card-name">Úkol 1</span>
+              </button>
+              <button class="task-card" type="button">
+                <span class="task-card-num">02</span>
+                <span class="task-card-name">Úkol 2</span>
+              </button>
+              <button class="task-card" type="button">
+                <span class="task-card-num">03</span>
+                <span class="task-card-name">Úkol 3</span>
+              </button>
+              <button class="task-card" type="button">
+                <span class="task-card-num">04</span>
+                <span class="task-card-name">Úkol 4</span>
+              </button>
+              <button class="task-card" type="button">
+                <span class="task-card-num">05</span>
+                <span class="task-card-name">Úkol 5</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- LEVEL 4 -->
+        <section class="level-slide theme-4" data-level="4" aria-label="Úroveň 4: Vlastní styl">
+          <div class="level-inner">
+            <div class="level-head">
+              <p class="level-kicker">
+                <span class="level-kicker-line"></span>
+                <span class="level-kicker-text">Úroveň 4</span>
+              </p>
+              <h1 class="level-title">Vlastní <em>styl</em></h1>
+              <p class="level-desc">Dolaď výsledky tak, aby zněly a vypadaly jako tvoje práce. Styl, tón i forma budou sedět.</p>
+            </div>
+
+            <div class="tasks-grid" aria-label="Úkoly úrovně 4">
+              <button class="task-card" type="button">
+                <span class="task-card-num">01</span>
+                <span class="task-card-name">Úkol 1</span>
+              </button>
+              <button class="task-card" type="button">
+                <span class="task-card-num">02</span>
+                <span class="task-card-name">Úkol 2</span>
+              </button>
+              <button class="task-card" type="button">
+                <span class="task-card-num">03</span>
+                <span class="task-card-name">Úkol 3</span>
+              </button>
+              <button class="task-card" type="button">
+                <span class="task-card-num">04</span>
+                <span class="task-card-name">Úkol 4</span>
+              </button>
+              <button class="task-card" type="button">
+                <span class="task-card-num">05</span>
+                <span class="task-card-name">Úkol 5</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+    <button class="level-nav level-nav-prev" id="level-prev" aria-label="Předchozí úroveň" type="button">
+      <span class="level-nav-arrow" aria-hidden="true">&#8592;</span>
+    </button>
+    <button class="level-nav level-nav-next" id="level-next" aria-label="Další úroveň" type="button">
+      <span class="level-nav-arrow" aria-hidden="true">&#8594;</span>
+    </button>
+
+    <div class="level-dots" id="level-dots" aria-label="Přehled úrovní">
+      <button class="level-dot is-active" data-slide="0" aria-label="Úroveň 1" aria-current="true" type="button"></button>
+      <button class="level-dot" data-slide="1" aria-label="Úroveň 2" type="button"></button>
+      <button class="level-dot" data-slide="2" aria-label="Úroveň 3" type="button"></button>
+      <button class="level-dot" data-slide="3" aria-label="Úroveň 4" type="button"></button>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+  <script src="advent.js"></script>
+</body>
+</html>
