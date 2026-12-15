@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Advent of AI</title>
+  <meta name="description" content="Adventní kalendář pro učitele – naučte se používat AI krok za krokem." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- LOADING SCREEN -->
+  <div id="loader" class="loader" aria-label="Načítání" role="status">
+    <div class="loader-inner">
+      <p class="loader-eyebrow">pro učitele, kteří chtějí objevovat</p>
+      <div class="loader-logo" id="loader-logo">
+        <span class="loader-word word-advent" id="lw-advent">Advent</span>
+        <span class="loader-word word-of" id="lw-of">of</span>
+        <span class="loader-word word-ai" id="lw-ai">AI</span>
+      </div>
+      <div class="loader-rule" id="loader-rule">
+        <span class="loader-rule-fill"></span>
+      </div>
+      <p class="loader-tag">psáno s pomocí <em>budoucnosti</em></p>
+    </div>
+  </div>
+
+  <div class="page-bg" aria-hidden="true">
+    <span class="glow glow-a"></span>
+    <span class="glow glow-b"></span>
+    <span class="grain"></span>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Advent of AI domů">
+      <img src="assets/Logo.png" alt="Advent of AI logo" class="brand-logo" />
+    </a>
+    <p class="brand-note">malý průvodce <em>velkými</em> možnostmi</p>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <p class="eyebrow hero-eyebrow">
+        <span class="eyebrow-line"></span>
+        <span class="eyebrow-text">kalendář, který není kalendář</span>
+        <span class="eyebrow-line"></span>
+      </p>
+      <h1 class="hero-title">
+        <span class="hero-title-line">Naučte se tvořit</span>
+        <span class="hero-title-line italic-accent">s pomocí AI.</span>
+      </h1>
+      <p class="hero-lead">
+        Čtyři úrovně. Pět úkolů v každé. Malé kroky, které vám ušetří
+        <em>hodiny</em> práce na pracovních listech, ukázkách a nápadech do výuky.
+      </p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#urovne">
+          <span class="btn-primary-label">Začít objevovat</span>
+          <span class="btn-primary-arrow" aria-hidden="true">&darr;</span>
+        </a>
+        <div class="hero-stat">
+          <span class="hero-stat-num">20</span>
+          <span class="hero-stat-label">malých úkolů</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="intro-strip" aria-label="Co vás čeká">
+      <div class="intro-card">
+        <span class="intro-icon" aria-hidden="true">01</span>
+        <p class="intro-text"><em>Jasné</em> zadání pro AI</p>
+      </div>
+      <div class="intro-card">
+        <span class="intro-icon" aria-hidden="true">02</span>
+        <p class="intro-text">Práce s <em>vašimi</em> materiály</p>
+      </div>
+      <div class="intro-card">
+        <span class="intro-icon" aria-hidden="true">03</span>
+        <p class="intro-text">Vlastní styl a <em>formát</em></p>
+      </div>
+      <div class="intro-card">
+        <span class="intro-icon" aria-hidden="true">04</span>
+        <p class="intro-text">Hotové nápady <em>do výuky</em></p>
+      </div>
+    </section>
+
+    <section class="levels" id="urovne" aria-labelledby="levels-heading">
+      <div class="section-head">
+        <p class="eyebrow">
+          <span class="eyebrow-line"></span>
+          <span class="eyebrow-text">váš postup</span>
+          <span class="eyebrow-line"></span>
+        </p>
+        <h2 class="section-title" id="levels-heading">Čtyři <em>úrovně</em></h2>
+        <p class="section-lead">Každá úroveň odemyká novou dovednost. Projděte si je svým tempem &mdash; nejde o závod, jde o <em>radost</em> z tvoření.</p>
+      </div>
+
+      <div class="levels-grid">
+
+        <!-- LEVEL 1 -->
+        <article class="level-card" data-level="1">
+          <div class="level-top">
+            <div class="level-badge">
+              <span class="level-badge-label">úroveň</span>
+              <span class="level-badge-num">1</span>
+            </div>
+            <div class="level-meta">
+              <p class="level-name">První <em>krůčky</em></p>
+              <p class="level-subtitle">Poznejte, jak s AI mluvit.</p>
+            </div>
+            <div class="level-progress" aria-label="Postup úrovně 1">
+              <span class="progress-pip"></span>
+              <span class="progress-pip"></span>
+              <span class="progress-pip"></span>
+              <span class="progress-pip"></span>
+              <span class="progress-pip"></span>
+            </div>
+          </div>
+          <ol class="task-list">
+            <li class="task-item">
+              <button class="task-check" aria-label="Označit úkol 1 jako splněný" aria-pressed="false">
+                <span class="task-check-box" aria-hidden="true"></span>
+                <span class="task-check-num">01</span>
+              </button>
+              <div class="task-body">
+                <p class="task-title">Úkol připravujeme</p>
+                <p class="task-desc">Brzy se tu objeví první zadání.</p>
+              </div>
+            </li>
+            <li class="task-item">
+              <button class="task-check" aria-label="Označit úkol 2 jako splněný" aria-pressed="false">
+                <span class="task-check-box" aria-hidden="true"></span>
+                <span class="task-check-num">02</span>
+              </button>
+              <div class="task-body">
+                <p class="task-title">Úkol připravujeme</p>
+                <p class="task-desc">Brzy se tu objeví další zadání.</p>
+              </div>
+            </li>
+            <li class="task-item">
+              <button class="task-check" aria-label="Označit úkol 3 jako splněný" aria-pressed="false">
+                <span class="task-check-box" aria-hidden="true"></span>
+                <span class="task-check-num">03</span>
+              </button>
+              <div class="task-body">
+                <p class="task-title">Úkol připravujeme</p>
+                <p class="task-desc">Brzy se tu objeví další zadání.</p>
+              </div>
+            </li>
+            <li class="task-item">
+              <button class="task-check" aria-label="Označit úkol 4 jako splněný" aria-pressed="false">
+                <span class="task-check-box" aria-hidden="true"></span>
+                <span class="task-check-num">04</span>
+              </button>
+              <div class="task-body">
+                <p class="task-title">Úkol připravujeme</p>
+                <p class="task-desc">Brzy se tu objeví další zadání.</p>
+              </div>
+            </li>
+            <li class="task-item">
+              <button class="task-check" aria-label="Označit úkol 5 jako splněný" aria-pressed="false">
+                <span class="task-check-box" aria-hidden="true"></span>
+                <span class="task-check-num">05</span>
+              </button>
+              <div class="task-body">
+                <p class="task-title">Úkol připravujeme</p>
+                <p class="task-desc">Brzy se tu objeví další zadání.</p>
+              </div>
+            </li>
+          </ol>
+        </article>
+
+        <!-- LEVEL 2 -->
+        <article class="level-card" data-level="2">
+          <div class="level-top">
+            <div class="level-badge">
+              <span class="level-badge-label">úroveň</span>
+              <span class="level-badge-num">2</span>
+            </div>
+            <div class="level-meta">
+              <p class="level-name">Jasná <em>zadání</em></p>
+              <p class="level-subtitle">Naučte se psát skvělé prompty.</p>
+            </div>
+            <div class="level-progress" aria-label="Postup úrovně 2">
+              <span class="progress-pip"></span>
+              <span class="progress-pip"></span>
+              <span class="progress-pip"></span>
+              <span class="progress-pip"></span>
+              <span class="progress-pip"></span>
+            </div>
+          </div>
+          <ol class="task-list">
+            <li class="task-item">
+              <button class="task-check" aria-label="Označit úkol 1 jako splněný" aria-pressed="false">
+                <span class="task-check-box" aria-hidden="true"></span>
+                <span class="task-check-num">01</span>
+              </button>
+              <div class="task-body">
+                <p class="task-title">Úkol připravujeme</p>
+                <p class="task-desc">Brzy se tu objeví první zadání.</p>
+              </div>
+            </li>
+            <li class="task-item">
+              <button class="task-check" aria-label="Označit úkol 2 jako splněný" aria-pressed="false">
+                <span class="task-check-box" aria-hidden="true"></span>
+                <span class="task-check-num">02</span>
+              </button>
+              <div class="task-body">
+                <p class="task-title">Úkol připravujeme</p>
+                <p class="task-desc">Brzy se tu objeví další zadání.</p>
+              </div>
+            </li>
+            <li class="task-item">
+              <button class="task-check" aria-label="Označit úkol 3 jako splněný" aria-pressed="false">
+                <span class="task-check-box" aria-hidden="true"></span>
+                <span class="task-check-num">03</span>
+              </button>
+              <div class="task-body">
+                <p class="task-title">Úkol připravujeme</p>
+                <p class="task-desc">Brzy se tu objeví další zadání.</p>
+              </div>
+            </li>
+            <li class="task-item">
+              <button class="task-check" aria-label="Označit úkol 4 jako splněný" aria-pressed="false">
+                <span class="task-check-box" aria-hidden="true"></span>
+                <span class="task-check-num">04</span>
+              </button>
+              <div class="task-body">
+                <p class="task-title">Úkol připravujeme</p>
+                <p class="task-desc">Brzy se tu objeví další zadání.</p>
+              </div>
+            </li>
+            <li class="task-item">
+              <button class="task-check" aria-label="Označit úkol 5 jako splněný" aria-pressed="false">
+                <span class="task-check-box" aria-hidden="true"></span>
+                <span class="task-check-num">05</span>
+              </button>
+              <div class="task-body">
+                <p class="task-title">Úkol připravujeme</p>
+                <p class="task-desc">Brzy se tu objeví další zadání.</p>
+              </div>
+            </li>
+          </ol>
+        </article>
+
+        <!-- LEVEL 3 -->
+        <article class="level-card" data-level="3">
+          <div class="level-top">
+            <div class="level-badge">
+              <span class="level-badge-label">úroveň</span>
+              <span class="level-badge-num">3</span>
+            </div>
+            <div class="level-meta">
+              <p class="level-name">Vaše <em>materiály</em></p>
+              <p class="level-subtitle">Nechte AI pracovat s tím, co už máte.</p>
+            </div>
+            <div class="level-progress" aria-label="Postup úrovně 3">
+              <span class="progress-pip"></span>
+              <span class="progress-pip"></span>
+              <span class="progress-pip"></span>
+              <span class="progress-pip"></span>
+              <span class="progress-pip"></span>
+            </div>
+          </div>
+          <ol class="task-list">
+            <li class="task-item">
+              <button class="task-check" aria-label="Označit úkol 1 jako splněný" aria-pressed="false">
+                <span class="task-check-box" aria-hidden="true"></span>
+                <span class="task-check-num">01</span>
+              </button>
+              <div class="task-body">
+                <p class="task-title">Úkol připravujeme</p>
+                <p class="task-desc">Brzy se tu objeví první zadání.</p>
+              </div>
+            </li>
+            <li class="task-item">
+              <button class="task-check" aria-label="Označit úkol 2 jako splněný" aria-pressed="false">
+                <span class="task-check-box" aria-hidden="true"></span>
+                <span class="task-check-num">02</span>
+              </button>
+              <div class="task-body">
+                <p class="task-title">Úkol připravujeme</p>
+                <p class="task-desc">Brzy se tu objeví další zadání.</p>
+              </div>
+            </li>
+            <li class="task-item">
+              <button class="task-check" aria-label="Označit úkol 3 jako splněný" aria-pressed="false">
+                <span class="task-check-box" aria-hidden="true"></span>
+                <span class="task-check-num">03</span>
+              </button>
+              <div class="task-body">
+                <p class="task-title">Úkol připravujeme</p>
+                <p class="task-desc">Brzy se tu objeví další zadání.</p>
+              </div>
+            </li>
+            <li class="task-item">
+              <button class="task-check" aria-label="Označit úkol 4 jako splněný" aria-pressed="false">
+                <span class="task-check-box" aria-hidden="true"></span>
+                <span class="task-check-num">04</span>
+              </button>
+              <div class="task-body">
+                <p class="task-title">Úkol připravujeme</p>
+                <p class="task-desc">Brzy se tu objeví další zadání.</p>
+              </div>
+            </li>
+            <li class="task-item">
+              <button class="task-check" aria-label="Označit úkol 5 jako splněný" aria-pressed="false">
+                <span class="task-check-box" aria-hidden="true"></span>
+                <span class="task-check-num">05</span>
+              </button>
+              <div class="task-body">
+                <p class="task-title">Úkol připravujeme</p>
+                <p class="task-desc">Brzy se tu objeví další zadání.</p>
+              </div>
+            </li>
+          </ol>
+        </article>
+
+        <!-- LEVEL 4 -->
+        <article class="level-card" data-level="4">
+          <div class="level-top">
+            <div class="level-badge">
+              <span class="level-badge-label">úroveň</span>
+              <span class="level-badge-num">4</span>
+            </div>
+            <div class="level-meta">
+              <p class="level-name">Vlastní <em>styl</em></p>
+              <p class="level-subtitle">Dejte výstupům svůj hlas a formát.</p>
+            </div>
+            <div class="level-progress" aria-label="Postup úrovně 4">
+              <span class="progress-pip"></span>
+              <span class="progress-pip"></span>
+              <span class="progress-pip"></span>
+              <span class="progress-pip"></span>
+              <span class="progress-pip"></span>
+            </div>
+          </div>
+          <ol class="task-list">
+            <li class="task-item">
+              <button class="task-check" aria-label="Označit úkol 1 jako splněný" aria-pressed="false">
+                <span class="task-check-box" aria-hidden="true"></span>
+                <span class="task-check-num">01</span>
+              </button>
+              <div class="task-body">
+                <p class="task-title">Úkol připravujeme</p>
+                <p class="task-desc">Brzy se tu objeví první zadání.</p>
+              </div>
+            </li>
+            <li class="task-item">
+              <button class="task-check" aria-label="Označit úkol 2 jako splněný" aria-pressed="false">
+                <span class="task-check-box" aria-hidden="true"></span>
+                <span class="task-check-num">02</span>
+              </button>
+              <div class="task-body">
+                <p class="task-title">Úkol připravujeme</p>
+                <p class="task-desc">Brzy se tu objeví další zadání.</p>
+              </div>
+            </li>
+            <li class="task-item">
+              <button class="task-check" aria-label="Označit úkol 3 jako splněný" aria-pressed="false">
+                <span class="task-check-box" aria-hidden="true"></span>
+                <span class="task-check-num">03</span>
+              </button>
+              <div class="task-body">
+                <p class="task-title">Úkol připravujeme</p>
+                <p class="task-desc">Brzy se tu objeví další zadání.</p>
+              </div>
+            </li>
+            <li class="task-item">
+              <button class="task-check" aria-label="Označit úkol 4 jako splněný" aria-pressed="false">
+                <span class="task-check-box" aria-hidden="true"></span>
+                <span class="task-check-num">04</span>
+              </button>
+              <div class="task-body">
+                <p class="task-title">Úkol připravujeme</p>
+                <p class="task-desc">Brzy se tu objeví další zadání.</p>
+              </div>
+            </li>
+            <li class="task-item">
+              <button class="task-check" aria-label="Označit úkol 5 jako splněný" aria-pressed="false">
+                <span class="task-check-box" aria-hidden="true"></span>
+                <span class="task-check-num">05</span>
+              </button>
+              <div class="task-body">
+                <p class="task-title">Úkol připravujeme</p>
+                <p class="task-desc">Brzy se tu objeví další zadání.</p>
+              </div>
+            </li>
+          </ol>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="closing-card">
+        <p class="closing-mark" aria-hidden="true">“</p>
+        <p class="closing-text">AI nenahradí vaši kreativitu. Jen vám dá víc <em>času</em> na to, co je důležité.</p>
+        <p class="closing-sign">— Advent of <em>AI</em></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-left">
+      <span class="footer-logo-text">Advent of <em>AI</em></span>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <span class="footer-note">vyrobeno s láskou pro maminku</span>
+    </p>
+    <p class="footer-right">2026</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
