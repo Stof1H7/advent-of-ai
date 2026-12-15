@@ -46,6 +46,10 @@ html {
   text-rendering: optimizeLegibility;
 }
 
+[id] {
+  scroll-margin-top: 96px;
+}
+
 body {
   margin: 0;
   font-family: var(--font-display);
@@ -131,7 +135,7 @@ button {
 }
 
 /* ============================================================
-   LOADER (logo parts)
+   LOADER (logo split into 2 parts)
    ============================================================ */
 .loader {
   position: fixed;
@@ -139,7 +143,8 @@ button {
   z-index: 500;
   background:
     radial-gradient(ellipse 900px 700px at 50% 30%, rgba(140, 13, 206, 0.25), transparent 70%),
-    linear-gradient(180deg, #16082A 0%, #0B0215 100%);
+    radial-gradient(ellipse 500px 400px at 50% 60%, rgba(236, 95, 10, 0.10), transparent 70%),
+    linear-gradient(180deg, #1A0A2E 0%, #0B0215 100%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -156,74 +161,148 @@ button {
   position: relative;
   text-align: center;
   padding: 24px;
-  width: min(720px, 86vw);
+  width: min(760px, 86vw);
 }
 
 .loader-logo {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 14px;
   width: 100%;
   transform-origin: center center;
   transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1), filter 900ms ease;
 }
 
+/* Final glowing pop in logo colors (violet/orange/gold) */
 .loader-logo.pop {
   transform: scale(1.06);
-  filter: drop-shadow(0 0 28px rgba(243, 179, 62, 0.18)) drop-shadow(0 0 60px rgba(140, 13, 206, 0.20));
+  filter:
+    drop-shadow(0 0 18px rgba(243, 179, 62, 0.55))
+    drop-shadow(0 0 46px rgba(236, 95, 10, 0.40))
+    drop-shadow(0 0 90px rgba(140, 13, 206, 0.45));
 }
 
 .loader-part {
   display: block;
+  width: 100%;
   height: auto;
   opacity: 0;
   transform: translateY(26px) scale(0.985);
-  filter: blur(2px);
+  filter: blur(2px) brightness(0.9);
   transition:
-    opacity 900ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 900ms cubic-bezier(0.22, 1, 0.36, 1),
-    filter 900ms ease;
-  will-change: opacity, transform;
+    opacity 1000ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1000ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 1000ms ease;
+  will-change: opacity, transform, filter;
 }
 
 .loader-part.show {
   opacity: 1;
   transform: translateY(0) scale(1);
-  filter: blur(0);
+  filter: blur(0) brightness(1);
 }
 
-/* Match the visual proportions of the real logo */
-.loader-part-1 { width: 68%; margin-bottom: 6px; } /* ADVENT */
-.loader-part-2 { width: 42%; margin-bottom: 10px; } /* of ai */
-.loader-part-3 { width: 100%; } /* for teachers */
+/* Top: "Advent of" / Bottom: "AI for teachers" */
+.loader-part-top { width: 100%; }
+.loader-part-bottom { width: 100%; }
 
 /* ============================================================
-   HEADER
+   HEADER / TOP MENU
    ============================================================ */
 .site-header {
-  position: relative;
-  z-index: 10;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(45, 20, 78, 0.82);
+  backdrop-filter: blur(14px) saturate(120%);
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
+  border-bottom: 1px solid rgba(246, 240, 234, 0.10);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
+}
+
+.site-header-inner {
   max-width: 1280px;
   margin: 0 auto;
-  padding: 28px 40px 10px 40px;
+  padding: 16px 40px;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: 28px;
+  min-height: 78px;
 }
 
 .brand {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
   line-height: 0;
   text-decoration: none;
+  flex-shrink: 0;
 }
 
 .brand-logo {
-  width: clamp(150px, 18vw, 240px);
+  width: clamp(132px, 14vw, 190px);
   height: auto;
   display: block;
-  filter: drop-shadow(0 6px 24px rgba(0, 0, 0, 0.25));
+  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.28));
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 14px;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition: color var(--transition), border-color var(--transition), background-color var(--transition);
+  letter-spacing: 0.01em;
+}
+
+.nav-link:hover {
+  color: var(--text);
+}
+
+.nav-link.is-active {
+  color: var(--gold);
+  border-bottom-color: var(--flame);
+}
+
+.nav-link:focus-visible,
+.nav-toggle:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.nav-toggle {
+  display: none;
+  width: 46px;
+  height: 46px;
+  border: 1px solid rgba(246, 240, 234, 0.18);
+  background: transparent;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 6px;
+  cursor: pointer;
+  margin-left: auto;
+}
+
+.nav-toggle-line {
+  display: block;
+  width: 20px;
+  height: 1px;
+  background: var(--text);
 }
 
 /* ============================================================
@@ -235,7 +314,7 @@ button {
   max-width: 1280px;
   margin: 0 auto;
   padding: 72px 40px 56px 40px;
-  min-height: calc(100vh - 140px);
+  min-height: calc(100svh - 120px);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -440,6 +519,67 @@ button {
 }
 
 /* ============================================================
+   ADVENT (placeholder section)
+   ============================================================ */
+.advent-section {
+  position: relative;
+  z-index: 10;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 28px 40px 56px 40px;
+}
+
+.advent-inner {
+  border-top: 1px solid var(--line);
+  padding-top: 48px;
+  display: grid;
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+  gap: 40px;
+  align-items: end;
+}
+
+.advent-lead {
+  max-width: 520px;
+}
+
+.advent-placeholder {
+  width: 100%;
+}
+
+.advent-placeholder-frame {
+  min-height: 280px;
+  border: 1px solid rgba(243, 179, 62, 0.22);
+  background:
+    radial-gradient(ellipse 60% 60% at 50% 40%, rgba(140, 13, 206, 0.18), transparent 70%),
+    linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 40px;
+  text-align: center;
+}
+
+.advent-placeholder-mark {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 700;
+  font-style: italic;
+  color: var(--gold);
+  letter-spacing: 0.08em;
+  opacity: 0.9;
+}
+
+.advent-placeholder-text {
+  font-family: var(--font-display);
+  font-size: 15px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+/* ============================================================
    CLOSING
    ============================================================ */
 .closing {
@@ -538,8 +678,32 @@ button {
 }
 
 @media (max-width: 700px) {
-  .site-header {
-    padding: 24px 22px 8px 22px;
+  .site-header-inner {
+    padding: 14px 22px;
+    min-height: 72px;
+    flex-wrap: wrap;
+  }
+  .nav-toggle {
+    display: inline-flex;
+  }
+  .site-nav {
+    display: none;
+    width: 100%;
+    order: 3;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(246, 240, 234, 0.10);
+    margin-left: 0;
+  }
+  .site-nav.is-open {
+    display: flex;
+  }
+  .nav-link {
+    width: 100%;
+    justify-content: flex-start;
+    padding: 10px 0;
   }
   .hero {
     padding: 48px 22px 40px 22px;
@@ -553,6 +717,17 @@ button {
   }
   .about-cards {
     grid-template-columns: 1fr;
+  }
+  .advent-section {
+    padding: 20px 22px 40px 22px;
+  }
+  .advent-inner {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding-top: 36px;
+  }
+  .advent-placeholder-frame {
+    min-height: 220px;
   }
   .closing {
     padding: 16px 22px 10px 22px;
@@ -569,10 +744,9 @@ button {
 
 @media (max-width: 420px) {
   .loader-inner {
-    width: min(720px, 92vw);
+    width: min(760px, 92vw);
+    padding: 16px;
   }
-  .loader-part-1 { width: 76%; }
-  .loader-part-2 { width: 50%; }
 }
 
 @media (prefers-reduced-motion: reduce) {

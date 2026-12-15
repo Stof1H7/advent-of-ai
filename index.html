@@ -11,13 +11,12 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body class="loading">
-  <!-- LOADING SCREEN (built from logo parts) -->
+  <!-- LOADING SCREEN (logo split into 2 parts) -->
   <div id="loader" class="loader" aria-label="Načítání" role="status">
     <div class="loader-inner">
       <div class="loader-logo" id="loader-logo" aria-label="Advent of AI">
-        <img src="assets/logo-part-1.png" alt="" class="loader-part loader-part-1" id="lp1" />
-        <img src="assets/logo-part-2.png" alt="" class="loader-part loader-part-2" id="lp2" />
-        <img src="assets/logo-part-3.png" alt="" class="loader-part loader-part-3" id="lp3" />
+        <img src="assets/logo-top.png" alt="" class="loader-part loader-part-top" id="lp-top" />
+        <img src="assets/logo-bottom.png" alt="" class="loader-part loader-part-bottom" id="lp-bottom" />
       </div>
     </div>
   </div>
@@ -29,20 +28,32 @@
   </div>
 
   <header class="site-header">
-    <a class="brand" href="#top" aria-label="Advent of AI domů">
-      <img src="assets/logo-full.png" alt="Advent of AI" class="brand-logo" />
-    </a>
+    <div class="site-header-inner">
+      <a class="brand" href="#domov" aria-label="Advent of AI domů">
+        <img src="assets/logo-full.png" alt="Advent of AI" class="brand-logo" />
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" aria-label="Otevřít menu" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle-line"></span>
+        <span class="nav-toggle-line"></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Hlavní menu">
+        <a class="nav-link is-active" href="#domov">Domov</a>
+        <a class="nav-link" href="#advent">Advent</a>
+      </nav>
+    </div>
   </header>
 
-  <main id="top">
-    <section class="hero">
+  <main id="domov" class="page-main">
+    <section class="hero" aria-labelledby="hero-title">
       <p class="eyebrow hero-eyebrow">
         <span class="eyebrow-line"></span>
         <span class="eyebrow-text">pro učitele</span>
         <span class="eyebrow-line"></span>
       </p>
 
-      <h1 class="hero-title">
+      <h1 class="hero-title" id="hero-title">
         <span class="hero-title-line">Objevte, co vám</span>
         <span class="hero-title-line italic-accent">AI může ušetřit.</span>
       </h1>
@@ -94,6 +105,29 @@
             <span class="about-card-num">04</span>
             <p class="about-card-title"><em>Hotovo</em> do výuky</p>
             <p class="about-card-text">Od nápadu k hotovému materiálu rychleji &mdash; a s více času na samotné učení.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="advent-section" id="advent" aria-labelledby="advent-heading">
+      <div class="advent-inner">
+        <div class="advent-head">
+          <p class="eyebrow">
+            <span class="eyebrow-line"></span>
+            <span class="eyebrow-text">minihra</span>
+            <span class="eyebrow-line"></span>
+          </p>
+          <h2 class="section-title" id="advent-heading">Advent</h2>
+          <p class="section-lead advent-lead">
+            Tady se brzy objeví samotná adventní cesta.
+          </p>
+        </div>
+
+        <div class="advent-placeholder" aria-label="Připravujeme">
+          <div class="advent-placeholder-frame">
+            <p class="advent-placeholder-mark">A&nbsp;/&nbsp;I</p>
+            <p class="advent-placeholder-text">Připravujeme</p>
           </div>
         </div>
       </div>
