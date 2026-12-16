@@ -8,7 +8,32 @@
 
   function runLoader() {
     var loader = document.getElementById('loader');
-    if (!loader) return;
+    if (!loader) {
+      document.body.classList.remove('loading');
+      return;
+    }
+
+    var seenKey = 'advent-of-ai-loader-seen';
+    var alreadySeen = false;
+    try {
+      alreadySeen = sessionStorage.getItem(seenKey) === '1';
+    } catch (e) {
+      alreadySeen = false;
+    }
+
+    // Show loader only on first open in this tab/session.
+    if (alreadySeen) {
+      loader.classList.add('is-hidden');
+      loader.style.display = 'none';
+      document.body.classList.remove('loading');
+      return;
+    }
+
+    try {
+      sessionStorage.setItem(seenKey, '1');
+    } catch (e) {
+      // ignore storage errors
+    }
 
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var logoWrap = document.getElementById('loader-logo');
@@ -39,7 +64,7 @@
       return;
     }
 
-    // Sequence: top -> bottom -> glowing pop -> fade out
+    // Sequence: top -> bottom -> pop -> fade out
     window.setTimeout(function () { reveal(top); }, 300);
     window.setTimeout(function () { reveal(bottom); }, 1100);
     window.setTimeout(function () {
