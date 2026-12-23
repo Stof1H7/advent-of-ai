@@ -670,7 +670,7 @@ button {
   transition: transform var(--transition), background-color var(--transition), border-color var(--transition), color var(--transition), opacity var(--transition), box-shadow var(--transition);
 }
 
-.level-nav:hover {
+.level-nav:not(:disabled):hover {
   transform: translateY(-2px) scale(1.04);
   background: rgba(255, 252, 248, 0.72);
   border-color: rgba(255, 255, 255, 0.9);
@@ -683,10 +683,13 @@ button {
   outline-offset: 3px;
 }
 
-.level-nav.is-hidden {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
+.level-nav:disabled {
+  opacity: 0.38;
+  color: #8A8296;
+  background: rgba(247, 242, 233, 0.22);
+  border-color: rgba(255, 255, 255, 0.32);
+  box-shadow: none;
+  cursor: default;
 }
 
 .level-nav-arrow {

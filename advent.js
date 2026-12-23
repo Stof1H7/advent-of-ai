@@ -1,7 +1,7 @@
 /**
  * Advent page - level slider
  * - No manual page scrolling; navigation via arrows / dots.
- * - Right arrow is shown for testing (normally it would appear after completing a level).
+ * - Both arrows are always visible; unavailable direction is disabled (greyed out).
  */
 (function () {
   'use strict';
@@ -39,8 +39,8 @@
       }
     }
 
-    if (prev) prev.classList.toggle('is-hidden', current === 0);
-    if (next) next.classList.toggle('is-hidden', current === total - 1);
+    if (prev) prev.disabled = current === 0;
+    if (next) next.disabled = current === total - 1;
   }
 
   function goTo(index) {
