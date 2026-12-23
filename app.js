@@ -1,7 +1,7 @@
 /**
  * ADVENT OF AI - landing
  * - Loading screen: two logo parts appear one by one, then a subtle pop.
- * - Smooth paper-curtain transition between Home and Advent.
+ * - Smooth curtain transition between Home and Advent.
  */
 (function () {
   'use strict';

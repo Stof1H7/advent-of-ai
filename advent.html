@@ -11,12 +11,8 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body class="advent-page is-entering">
-  <div class="page-bg" aria-hidden="true">
-    <canvas id="heatwave-canvas" class="heatwave-canvas" aria-hidden="true"></canvas>
-    <span class="glow glow-a"></span>
-    <span class="glow glow-b"></span>
-    <span class="glow glow-c"></span>
-    <span class="grain"></span>
+  <div id="gradient-ascii" class="gradient-ascii-container" aria-hidden="true">
+    <canvas id="gradient-ascii-canvas" class="gradient-ascii-canvas" aria-hidden="true"></canvas>
   </div>
   <div class="page-transition" aria-hidden="true"></div>
 
@@ -26,11 +22,6 @@
 
         <!-- LEVEL 1 -->
         <section class="level-slide theme-1 is-active" data-level="1" aria-label="Úroveň 1: První krůčky">
-          <div class="level-bg" aria-hidden="true">
-            <span class="bubble b1"></span>
-            <span class="bubble b2"></span>
-            <span class="bubble b3"></span>
-          </div>
           <div class="level-inner">
             <div class="level-head">
               <p class="level-kicker">
@@ -68,11 +59,6 @@
 
         <!-- LEVEL 2 -->
         <section class="level-slide theme-2" data-level="2" aria-label="Úroveň 2: Jasná zadání">
-          <div class="level-bg" aria-hidden="true">
-            <span class="bubble b1"></span>
-            <span class="bubble b2"></span>
-            <span class="bubble b3"></span>
-          </div>
           <div class="level-inner">
             <div class="level-head">
               <p class="level-kicker">
@@ -110,11 +96,6 @@
 
         <!-- LEVEL 3 -->
         <section class="level-slide theme-3" data-level="3" aria-label="Úroveň 3: Tvoje materiály">
-          <div class="level-bg" aria-hidden="true">
-            <span class="bubble b1"></span>
-            <span class="bubble b2"></span>
-            <span class="bubble b3"></span>
-          </div>
           <div class="level-inner">
             <div class="level-head">
               <p class="level-kicker">
@@ -152,11 +133,6 @@
 
         <!-- LEVEL 4 -->
         <section class="level-slide theme-4" data-level="4" aria-label="Úroveň 4: Vlastní styl">
-          <div class="level-bg" aria-hidden="true">
-            <span class="bubble b1"></span>
-            <span class="bubble b2"></span>
-            <span class="bubble b3"></span>
-          </div>
           <div class="level-inner">
             <div class="level-head">
               <p class="level-kicker">
@@ -233,7 +209,7 @@
     </a>
   </nav>
 
-  <script src="heatwave.js"></script>
+  <script src="gradient-ascii.js"></script>
   <script src="app.js"></script>
   <script src="advent.js"></script>
 </body>
