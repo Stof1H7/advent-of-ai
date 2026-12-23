@@ -633,51 +633,64 @@ button {
 .theme-4 .level-kicker-line { background-color: #5B21A8; }
 .theme-4 .level-title em { color: #5B21A8; }
 
-/* Side navigation arrows (glass, bigger) */
-.level-nav {
+/* Level arrows — one glass control in the bottom-right corner */
+.level-controls {
   position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 72px;
-  height: 72px;
+  right: 24px;
+  bottom: 24px;
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
   border: 1px solid var(--glass-border);
-  background: rgba(255, 251, 246, 0.48);
+  background: var(--glass-bg-strong);
+  border-radius: 22px;
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(var(--glass-blur)) saturate(120%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(120%);
+  transition: opacity 420ms ease;
+}
+
+.level-nav {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  background: rgba(255, 251, 246, 0.36);
   color: var(--ink);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  z-index: 20;
-  border-radius: 24px;
-  box-shadow: 0 10px 28px rgba(51, 0, 114, 0.10);
-  backdrop-filter: blur(16px) saturate(120%);
-  -webkit-backdrop-filter: blur(16px) saturate(120%);
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(51, 0, 114, 0.06);
+  backdrop-filter: blur(12px) saturate(120%);
+  -webkit-backdrop-filter: blur(12px) saturate(120%);
   transition: transform var(--transition), background-color var(--transition), border-color var(--transition), color var(--transition), opacity var(--transition), box-shadow var(--transition);
 }
 
 .level-nav:hover {
-  transform: translateY(-50%) scale(1.05);
+  transform: translateY(-2px) scale(1.04);
   background: rgba(255, 252, 248, 0.72);
-  border-color: rgba(255,255,255,0.9);
+  border-color: rgba(255, 255, 255, 0.9);
   color: var(--flame);
-  box-shadow: 0 14px 34px rgba(51, 0, 114, 0.14);
+  box-shadow: 0 8px 20px rgba(51, 0, 114, 0.12);
 }
 
 .level-nav:focus-visible {
   outline: 2px solid var(--violet);
-  outline-offset: 4px;
+  outline-offset: 3px;
 }
-
-.level-nav-prev { left: 24px; }
-.level-nav-next { right: 24px; }
 
 .level-nav.is-hidden {
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
 }
 
 .level-nav-arrow {
-  font-size: 34px;
+  font-size: 26px;
   line-height: 1;
   font-family: var(--font-display);
   font-weight: 500;
@@ -776,15 +789,14 @@ body.is-leaving .advent-main {
 }
 
 .bottom-nav,
-.level-nav,
 .level-dots {
   transition: opacity 420ms ease, transform var(--transition), background-color var(--transition), border-color var(--transition), color var(--transition), box-shadow var(--transition);
 }
 
 body.is-entering .bottom-nav,
 body.is-leaving .bottom-nav,
-body.is-entering .level-nav,
-body.is-leaving .level-nav,
+body.is-entering .level-controls,
+body.is-leaving .level-controls,
 body.is-entering .level-dots,
 body.is-leaving .level-dots {
   opacity: 0;
@@ -824,8 +836,8 @@ body.is-leaving .level-dots {
     padding: 32px 84px 120px 84px;
   }
   .level-nav {
-    width: 64px;
-    height: 64px;
+    width: 48px;
+    height: 48px;
   }
 }
 
@@ -876,17 +888,21 @@ body.is-leaving .level-dots {
   .task-card-name {
     font-size: 20px;
   }
-  .level-nav {
-    width: 54px;
-    height: 54px;
+  .level-controls {
+    right: 16px;
+    bottom: 14px;
+    padding: 6px;
+    gap: 6px;
     border-radius: 18px;
-    top: calc(50% - 6px);
   }
-  .level-nav-prev { left: 8px; }
-  .level-nav-next { right: 8px; }
-  .level-nav-arrow { font-size: 28px; }
+  .level-nav {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+  }
+  .level-nav-arrow { font-size: 24px; }
   .level-dots {
-    bottom: 92px;
+    bottom: 96px;
     padding: 8px 12px;
   }
   .bottom-nav {
@@ -895,6 +911,18 @@ body.is-leaving .level-dots {
     padding: 8px 14px 10px 14px;
   }
   .bottom-nav-item { min-width: 76px; }
+}
+
+@media (max-width: 520px) {
+  .level-controls {
+    right: 16px;
+    bottom: 108px;
+  }
+  .level-dots {
+    left: 16px;
+    bottom: 114px;
+    transform: none;
+  }
 }
 
 @media (max-width: 420px) {
