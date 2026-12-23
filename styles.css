@@ -503,11 +503,11 @@ button {
   gap: 28px;
 }
 
-/* Subdued level background colors (palette-friendly, progressing) */
-.level-slide.theme-1 { background-color: #F7F2EA; } /* warm paper */
-.level-slide.theme-2 { background-color: #F2EEE8; } /* soft neutral */
-.level-slide.theme-3 { background-color: #F1ECE7; } /* muted mauve-gray */
-.level-slide.theme-4 { background-color: #EEEAE8; } /* deeper muted */
+/* Level background colors: light purple -> dark purple */
+.level-slide.theme-1 { background-color: #F4EFF9; }
+.level-slide.theme-2 { background-color: #E6D9F2; }
+.level-slide.theme-3 { background-color: #6E49A3; }
+.level-slide.theme-4 { background-color: #35145E; }
 
 .level-head {
   max-width: 860px;
@@ -550,11 +550,6 @@ button {
   color: var(--flame);
 }
 
-.level-slide.theme-3 .level-title em,
-.level-slide.theme-4 .level-title em {
-  color: #B24A1A;
-}
-
 .level-desc {
   font-family: var(--font-display);
   font-size: clamp(18px, 2vw, 24px);
@@ -562,6 +557,27 @@ button {
   color: #5A4A69;
   max-width: 860px;
   margin: 0;
+}
+
+/* Text tuning per theme */
+.level-slide.theme-3 .level-kicker,
+.level-slide.theme-4 .level-kicker {
+  color: #E8DCEF;
+}
+
+.level-slide.theme-3 .level-title,
+.level-slide.theme-4 .level-title {
+  color: #FBF7FF;
+}
+
+.level-slide.theme-3 .level-title em,
+.level-slide.theme-4 .level-title em {
+  color: #F3B86A;
+}
+
+.level-slide.theme-3 .level-desc,
+.level-slide.theme-4 .level-desc {
+  color: #E7DCEE;
 }
 
 /* Task windows */
@@ -617,6 +633,31 @@ button {
   font-weight: 700;
   line-height: 1.2;
   color: var(--ink);
+}
+
+/* Task cards on darker levels */
+.level-slide.theme-3 .task-card,
+.level-slide.theme-4 .task-card {
+  border-color: rgba(255, 244, 255, 0.18);
+  background: rgba(255, 248, 255, 0.10);
+  box-shadow: 0 6px 18px rgba(10, 2, 20, 0.12);
+}
+
+.level-slide.theme-3 .task-card:hover,
+.level-slide.theme-4 .task-card:hover {
+  border-color: rgba(243, 184, 106, 0.55);
+  background: rgba(255, 248, 255, 0.16);
+  box-shadow: 0 12px 28px rgba(10, 2, 20, 0.18);
+}
+
+.level-slide.theme-3 .task-card-num,
+.level-slide.theme-4 .task-card-num {
+  color: #F3B86A;
+}
+
+.level-slide.theme-3 .task-card-name,
+.level-slide.theme-4 .task-card-name {
+  color: #FBF7FF;
 }
 
 /* Side navigation arrows */
@@ -675,6 +716,11 @@ button {
   align-items: center;
   gap: 10px;
   z-index: 20;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(247, 242, 235, 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
 }
 
 .level-dot {
