@@ -13,7 +13,7 @@
   --flame: #EC5F0A;
   --gold: #F3B33E;
 
-  --paper: #FBF8F3;
+  --paper: #F7F2E9;
   --paper-deep: #F1EADF;
   --text: #2A183F;
   --text-muted: #5D4D6F;
@@ -41,13 +41,14 @@ html {
   text-rendering: optimizeLegibility;
   height: 100%;
   overflow: hidden;
+  background-color: #F7F2E9;
 }
 
 body {
   margin: 0;
   font-family: var(--font-display);
   color: var(--text);
-  background: var(--paper);
+  background-color: #F7F2E9;
   height: 100%;
   min-height: 100%;
   overflow: hidden;
@@ -78,7 +79,7 @@ button {
    ============================================================ */
 .page-bg {
   position: fixed;
-  inset: 0;
+  inset: -2px;
   z-index: 0;
   pointer-events: none;
   background-color: #F7F2E9;
@@ -230,17 +231,17 @@ button {
    HOME (HERO)
    ============================================================ */
 .page-main {
-  position: relative;
+  position: fixed;
+  inset: 0;
   z-index: 10;
-  height: calc(100svh - 118px);
+  height: 100%;
   overflow: hidden;
-  padding: 28px 0 0 0;
 }
 
 .hero {
   max-width: 1320px;
   margin: 0 auto;
-  padding: 18px 48px 0 48px;
+  padding: 46px 48px 120px 48px;
   height: 100%;
   display: flex;
   align-items: flex-start;
@@ -387,11 +388,11 @@ button {
 }
 
 .advent-main {
-  position: relative;
+  position: fixed;
+  inset: 0;
   z-index: 10;
-  height: calc(100svh - 118px);
+  height: 100%;
   overflow: hidden;
-  padding-top: 18px;
   background: transparent;
 }
 
@@ -414,7 +415,7 @@ button {
 .level-slide {
   flex: 0 0 100%;
   height: 100%;
-  padding: 10px 120px 16px 120px;
+  padding: 46px 120px 120px 120px;
   overflow: hidden;
   position: relative;
   background: transparent;
@@ -728,11 +729,73 @@ button {
 }
 
 /* ============================================================
+   PAGE TRANSITION (Home <-> Advent)
+   ============================================================ */
+.page-transition {
+  position: fixed;
+  inset: -2px;
+  z-index: 400;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  background-color: #F7F2E9;
+  background-image:
+    radial-gradient(ellipse 900px 700px at 15% 5%, rgba(243, 179, 62, 0.16), transparent 68%),
+    radial-gradient(ellipse 800px 700px at 85% 95%, rgba(140, 13, 206, 0.10), transparent 68%),
+    linear-gradient(180deg, rgba(255, 252, 247, 0.78) 0%, rgba(243, 236, 225, 0.88) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' viewBox='0 0 420 420'%3E%3Cfilter id='paper'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.035' numOctaves='5' stitchTiles='stitch' result='noise'/%3E%3CfeDiffuseLighting in='noise' lighting-color='%23f8f2e8' surfaceScale='1.8'%3E%3CfeDistantLight azimuth='45' elevation='58'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='420' height='420' filter='url(%23paper)'/%3E%3C/svg%3E");
+  background-size: auto, auto, auto, 420px 420px;
+  transition:
+    opacity 560ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 560ms ease;
+}
+
+body.is-entering .page-transition,
+body.is-leaving .page-transition {
+  opacity: 1;
+  visibility: visible;
+}
+
+.page-main,
+.advent-main {
+  transition:
+    opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.is-entering .page-main,
+body.is-entering .advent-main {
+  opacity: 0;
+  transform: translateY(22px) scale(0.99);
+}
+
+body.is-leaving .page-main,
+body.is-leaving .advent-main {
+  opacity: 0;
+  transform: translateY(-18px) scale(0.99);
+}
+
+.bottom-nav,
+.level-nav,
+.level-dots {
+  transition: opacity 420ms ease, transform var(--transition), background-color var(--transition), border-color var(--transition), color var(--transition), box-shadow var(--transition);
+}
+
+body.is-entering .bottom-nav,
+body.is-leaving .bottom-nav,
+body.is-entering .level-nav,
+body.is-leaving .level-nav,
+body.is-entering .level-dots,
+body.is-leaving .level-dots {
+  opacity: 0;
+}
+
+/* ============================================================
    RESPONSIVE
    ============================================================ */
 @media (max-width: 1200px) {
   .level-slide {
-    padding: 10px 96px 16px 96px;
+    padding: 40px 96px 120px 96px;
   }
   .tasks-grid {
     grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -758,7 +821,7 @@ button {
     gap: 20px;
   }
   .level-slide {
-    padding: 10px 84px 12px 84px;
+    padding: 32px 84px 120px 84px;
   }
   .level-nav {
     width: 64px;
@@ -767,12 +830,8 @@ button {
 }
 
 @media (max-width: 700px) {
-  .page-main {
-    height: calc(100svh - 104px);
-    padding-top: 18px;
-  }
   .hero {
-    padding: 10px 22px 0 22px;
+    padding: 24px 22px 110px 22px;
   }
   .hero-inner {
     padding-top: 8px;
@@ -787,12 +846,8 @@ button {
     max-width: 100%;
   }
 
-  .advent-main {
-    height: calc(100svh - 104px);
-    padding-top: 12px;
-  }
   .level-slide {
-    padding: 8px 18px 10px 18px;
+    padding: 20px 18px 112px 18px;
   }
   .level-inner {
     padding-top: 8px;
