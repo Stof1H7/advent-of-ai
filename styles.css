@@ -693,10 +693,13 @@ button {
 }
 
 .level-nav-arrow {
+  display: inline-block;
   font-size: 26px;
   line-height: 1;
   font-family: var(--font-display);
   font-weight: 500;
+  /* Optical centering of the arrow glyph inside the button */
+  transform: translateY(-3px);
 }
 
 /* Dots */
