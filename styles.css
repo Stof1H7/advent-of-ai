@@ -483,14 +483,44 @@ button {
   position: relative;
 }
 
-.level-slide::before {
+.level-slide::before,
+.level-slide::after {
   content: '';
   position: absolute;
-  inset: 0;
   pointer-events: none;
+  border-radius: 50%;
+}
+
+.level-slide::before {
+  width: 46vw;
+  height: 46vw;
+  min-width: 320px;
+  min-height: 320px;
+  max-width: 680px;
+  max-height: 680px;
+  top: -8%;
+  right: -6%;
   background:
-    radial-gradient(ellipse 700px 500px at 85% 10%, rgba(255, 255, 255, 0.45), transparent 70%),
-    radial-gradient(ellipse 500px 400px at 10% 85%, rgba(51, 0, 114, 0.04), transparent 70%);
+    radial-gradient(circle at 35% 35%, rgba(243, 179, 62, 0.55) 0%, rgba(243, 179, 62, 0.18) 28%, rgba(236, 95, 10, 0.12) 45%, transparent 72%);
+  filter: blur(2px);
+  opacity: 0.85;
+  animation: glow-float-a 11s ease-in-out infinite alternate;
+}
+
+.level-slide::after {
+  width: 34vw;
+  height: 34vw;
+  min-width: 220px;
+  min-height: 220px;
+  max-width: 480px;
+  max-height: 480px;
+  left: -5%;
+  bottom: 2%;
+  background:
+    radial-gradient(circle at 40% 40%, rgba(140, 13, 206, 0.70) 0%, rgba(236, 95, 10, 0.20) 30%, rgba(243, 179, 62, 0.10) 48%, transparent 74%);
+  filter: blur(2px);
+  opacity: 0.8;
+  animation: glow-float-b 13s ease-in-out infinite alternate;
 }
 
 .level-inner {
@@ -501,13 +531,59 @@ button {
   display: flex;
   flex-direction: column;
   gap: 28px;
+  z-index: 1;
 }
 
-/* Level background colors: light purple -> dark purple */
-.level-slide.theme-1 { background-color: #F4EFF9; }
-.level-slide.theme-2 { background-color: #E6D9F2; }
-.level-slide.theme-3 { background-color: #6E49A3; }
-.level-slide.theme-4 { background-color: #35145E; }
+/* Decorative playful bubbles */
+.level-inner::before,
+.level-inner::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.level-inner::before {
+  width: 180px;
+  height: 180px;
+  right: 10%;
+  bottom: 14%;
+  background: radial-gradient(circle at 35% 35%, rgba(243, 179, 62, 0.32), rgba(243, 179, 62, 0.06) 60%, transparent 72%);
+  animation: glow-float-c 9s ease-in-out infinite alternate;
+}
+
+.level-inner::after {
+  width: 110px;
+  height: 110px;
+  right: 28%;
+  top: 18%;
+  background: radial-gradient(circle at 35% 35%, rgba(236, 95, 10, 0.28), rgba(140, 13, 206, 0.10) 58%, transparent 72%);
+  animation: glow-float-c 7s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes glow-float-a {
+  0%   { transform: translate(0, 0) scale(1); }
+  50%  { transform: translate(-3vw, 2vw) scale(1.05); }
+  100% { transform: translate(-5vw, 4vw) scale(0.96); }
+}
+
+@keyframes glow-float-b {
+  0%   { transform: translate(0, 0) scale(1); }
+  50%  { transform: translate(3vw, -2vw) scale(1.06); }
+  100% { transform: translate(5vw, -1vw) scale(0.94); }
+}
+
+@keyframes glow-float-c {
+  0%   { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(1.5vw, -1.5vw) scale(1.12); }
+}
+
+/* Level background colors: all dark purple, progressively darker */
+.level-slide.theme-1 { background-color: #5A2D8F; }
+.level-slide.theme-2 { background-color: #482071; }
+.level-slide.theme-3 { background-color: #36145A; }
+.level-slide.theme-4 { background-color: #230A43; }
 
 .level-head {
   max-width: 860px;
@@ -523,7 +599,7 @@ button {
   font-weight: 500;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: #6B587D;
+  color: #E8DCEF;
   margin-bottom: 18px;
 }
 
@@ -541,43 +617,22 @@ button {
   line-height: 1.02;
   font-weight: 700;
   letter-spacing: -0.03em;
-  color: var(--ink);
+  color: #FBF7FF;
   margin: 0 0 16px 0;
 }
 
 .level-title em {
   font-style: italic;
-  color: var(--flame);
+  color: #F3B86A;
 }
 
 .level-desc {
   font-family: var(--font-display);
   font-size: clamp(18px, 2vw, 24px);
   line-height: 1.75;
-  color: #5A4A69;
+  color: #EBDDFA;
   max-width: 860px;
   margin: 0;
-}
-
-/* Text tuning per theme */
-.level-slide.theme-3 .level-kicker,
-.level-slide.theme-4 .level-kicker {
-  color: #E8DCEF;
-}
-
-.level-slide.theme-3 .level-title,
-.level-slide.theme-4 .level-title {
-  color: #FBF7FF;
-}
-
-.level-slide.theme-3 .level-title em,
-.level-slide.theme-4 .level-title em {
-  color: #F3B86A;
-}
-
-.level-slide.theme-3 .level-desc,
-.level-slide.theme-4 .level-desc {
-  color: #E7DCEE;
 }
 
 /* Task windows */
@@ -593,8 +648,8 @@ button {
 
 .task-card {
   appearance: none;
-  border: 1px solid rgba(51, 0, 114, 0.16);
-  background: rgba(255, 253, 249, 0.72);
+  border: 1px solid rgba(255, 240, 255, 0.20);
+  background: rgba(255, 248, 255, 0.10);
   padding: 22px 20px 20px 20px;
   min-height: 170px;
   text-align: left;
@@ -604,18 +659,20 @@ button {
   gap: 24px;
   cursor: pointer;
   transition: transform var(--transition), border-color var(--transition), background-color var(--transition), box-shadow var(--transition);
-  box-shadow: 0 2px 8px rgba(51, 0, 114, 0.03);
+  box-shadow: 0 6px 18px rgba(10, 2, 20, 0.14);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
 }
 
 .task-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(236, 95, 10, 0.35);
-  background: rgba(255, 255, 255, 0.88);
-  box-shadow: 0 10px 24px rgba(51, 0, 114, 0.06);
+  border-color: rgba(243, 184, 106, 0.60);
+  background: rgba(255, 248, 255, 0.16);
+  box-shadow: 0 12px 28px rgba(10, 2, 20, 0.20);
 }
 
 .task-card:focus-visible {
-  outline: 2px solid var(--violet);
+  outline: 2px solid #F3B86A;
   outline-offset: 3px;
 }
 
@@ -623,7 +680,7 @@ button {
   font-family: var(--font-display);
   font-size: 14px;
   font-style: italic;
-  color: var(--flame);
+  color: #F3B86A;
   line-height: 1;
 }
 
@@ -632,31 +689,6 @@ button {
   font-size: clamp(22px, 2.2vw, 30px);
   font-weight: 700;
   line-height: 1.2;
-  color: var(--ink);
-}
-
-/* Task cards on darker levels */
-.level-slide.theme-3 .task-card,
-.level-slide.theme-4 .task-card {
-  border-color: rgba(255, 244, 255, 0.18);
-  background: rgba(255, 248, 255, 0.10);
-  box-shadow: 0 6px 18px rgba(10, 2, 20, 0.12);
-}
-
-.level-slide.theme-3 .task-card:hover,
-.level-slide.theme-4 .task-card:hover {
-  border-color: rgba(243, 184, 106, 0.55);
-  background: rgba(255, 248, 255, 0.16);
-  box-shadow: 0 12px 28px rgba(10, 2, 20, 0.18);
-}
-
-.level-slide.theme-3 .task-card-num,
-.level-slide.theme-4 .task-card-num {
-  color: #F3B86A;
-}
-
-.level-slide.theme-3 .task-card-name,
-.level-slide.theme-4 .task-card-name {
   color: #FBF7FF;
 }
 
@@ -801,5 +833,11 @@ button {
 @media (prefers-reduced-motion: reduce) {
   .level-track {
     transition: none;
+  }
+  .level-slide::before,
+  .level-slide::after,
+  .level-inner::before,
+  .level-inner::after {
+    animation: none !important;
   }
 }
