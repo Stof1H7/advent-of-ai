@@ -76,57 +76,8 @@
     window.setTimeout(hideLoader, 3300);
   }
 
-  function initNav() {
-    var toggle = document.getElementById('nav-toggle');
-    var nav = document.getElementById('site-nav');
-    var links = document.querySelectorAll('.site-nav .nav-link');
-
-    if (toggle && nav) {
-      toggle.addEventListener('click', function () {
-        var open = nav.classList.toggle('is-open');
-        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-        toggle.setAttribute('aria-label', open ? 'Zavřít menu' : 'Otevřít menu');
-      });
-    }
-
-    function setActiveByHref(href) {
-      for (var i = 0; i < links.length; i++) {
-        links[i].classList.toggle('is-active', links[i].getAttribute('href') === href);
-      }
-    }
-
-    for (var i = 0; i < links.length; i++) {
-      links[i].addEventListener('click', function () {
-        var href = this.getAttribute('href') || '';
-        if (href.charAt(0) === '#') {
-          setActiveByHref(href);
-        }
-        if (nav) nav.classList.remove('is-open');
-        if (toggle) {
-          toggle.setAttribute('aria-expanded', 'false');
-          toggle.setAttribute('aria-label', 'Otevřít menu');
-        }
-      });
-    }
-
-    // Only force hash-based active state on pages that use in-page hash navigation.
-    var hasHashLinks = false;
-    for (var j = 0; j < links.length; j++) {
-      var h = links[j].getAttribute('href') || '';
-      if (h.charAt(0) === '#') { hasHashLinks = true; break; }
-    }
-    if (hasHashLinks) {
-      if (window.location.hash === '#advent') {
-        setActiveByHref('#advent');
-      } else {
-        setActiveByHref('#domov');
-      }
-    }
-  }
-
   function init() {
     runLoader();
-    initNav();
   }
 
   if (document.readyState === 'loading') {

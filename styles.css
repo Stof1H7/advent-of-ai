@@ -225,26 +225,6 @@ button {
   filter: blur(0) brightness(1);
 }
 
-/* ============================================================
-   CORNER LOGO (no header)
-   ============================================================ */
-.brand-corner {
-  position: fixed;
-  top: 20px;
-  left: 28px;
-  z-index: 120;
-  display: inline-flex;
-  align-items: center;
-  line-height: 0;
-  text-decoration: none;
-}
-
-.brand-logo {
-  width: clamp(118px, 11vw, 168px);
-  height: auto;
-  display: block;
-  filter: drop-shadow(0 4px 10px rgba(51, 0, 114, 0.10));
-}
 
 /* ============================================================
    HOME (HERO)
@@ -254,7 +234,7 @@ button {
   z-index: 10;
   height: calc(100svh - 118px);
   overflow: hidden;
-  padding: 86px 0 0 0;
+  padding: 28px 0 0 0;
 }
 
 .hero {
@@ -411,7 +391,7 @@ button {
   z-index: 10;
   height: calc(100svh - 118px);
   overflow: hidden;
-  padding-top: 78px;
+  padding-top: 18px;
 }
 
 .level-viewport {
@@ -791,16 +771,9 @@ button {
 }
 
 @media (max-width: 700px) {
-  .brand-corner {
-    top: 14px;
-    left: 18px;
-  }
-  .brand-logo {
-    width: 120px;
-  }
   .page-main {
     height: calc(100svh - 104px);
-    padding-top: 72px;
+    padding-top: 18px;
   }
   .hero {
     padding: 10px 22px 0 22px;
@@ -820,7 +793,7 @@ button {
 
   .advent-main {
     height: calc(100svh - 104px);
-    padding-top: 62px;
+    padding-top: 12px;
   }
   .level-slide {
     padding: 8px 18px 10px 18px;
