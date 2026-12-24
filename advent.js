@@ -38,6 +38,9 @@
   function update(saveProgress) {
     track.style.transform = 'translateX(-' + (current * 100) + '%)';
 
+    var main = document.getElementById('advent');
+    if (main) main.setAttribute('data-theme', String(current + 1));
+
     for (var i = 0; i < slides.length; i++) {
       var active = i === current;
       slides[i].classList.toggle('is-active', active);
