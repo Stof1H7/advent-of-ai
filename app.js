@@ -122,7 +122,7 @@
   }
 
   function initPageTransitions() {
-    var links = document.querySelectorAll('.bottom-nav-item[href]');
+    var links = document.querySelectorAll('.bottom-nav-item[href], .corner-logo[href]');
     var current = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
     var leaving = false;
 
