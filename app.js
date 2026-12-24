@@ -90,6 +90,43 @@
     window.setTimeout(hideLoader, 3300);
   }
 
+  function initPhasePanel() {
+    var panel = document.getElementById('phase-panel');
+    if (!panel || !window.AdventProgress) return;
+
+    var progress = window.AdventProgress;
+    var current = progress.get();
+    var total = progress.PHASES.length;
+    var fill = (current - 1) / (total - 1) * 100;
+
+    var rail = document.getElementById('phase-rail');
+    var nameEl = document.getElementById('phase-name');
+    var countEl = document.getElementById('phase-count');
+    var continueEl = document.getElementById('phase-continue');
+    var steps = Array.prototype.slice.call(panel.querySelectorAll('.phase-step'));
+
+    if (rail) rail.style.setProperty('--phase-fill', fill + '%');
+    if (nameEl) nameEl.textContent = progress.PHASES[current - 1].title;
+    if (countEl) countEl.textContent = 'Fáze ' + current + ' ze ' + total;
+    if (continueEl) continueEl.href = 'advent.html?level=' + current;
+
+    for (var i = 0; i < steps.length; i++) {
+      var level = parseInt(steps[i].getAttribute('data-level'), 10) || (i + 1);
+      var isActive = level === current;
+      steps[i].classList.toggle('is-active', isActive);
+      steps[i].classList.toggle('is-done', level < current);
+      if (isActive) {
+        steps[i].setAttribute('aria-current', 'step');
+      } else {
+        steps[i].removeAttribute('aria-current');
+      }
+      steps[i].addEventListener('click', function (e) {
+        var target = e.currentTarget.getAttribute('data-level');
+        if (target) window.location.assign('advent.html?level=' + target);
+      });
+    }
+  }
+
   function initPageTransitions() {
     var links = document.querySelectorAll('.bottom-nav-item[href]');
     var current = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
@@ -119,6 +156,7 @@
 
   function init() {
     runLoader();
+    initPhasePanel();
     initPageTransitions();
   }
 

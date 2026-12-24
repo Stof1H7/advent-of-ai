@@ -3,7 +3,7 @@
  * - No manual page scrolling; navigation via arrows / dots.
  * - Both arrows are always visible; unavailable direction is disabled (greyed out).
  */
-(function () {
+(function (global) {
   'use strict';
 
   var track = document.getElementById('level-track');
@@ -13,7 +13,14 @@
   var dots = Array.prototype.slice.call(document.querySelectorAll('.level-dot'));
   if (!track || !slides.length) return;
 
-  var current = 0;
+  var progress = global.AdventProgress;
+  var requested = 1;
+  if (progress) {
+    var match = /(?:^|[?&])level=(\d+)/.exec(global.location.search || '');
+    requested = match ? parseInt(match[1], 10) : progress.get();
+  }
+
+  var current = Math.max(0, Math.min(slides.length - 1, requested - 1));
   var total = slides.length;
 
   function clamp(index) {
@@ -41,6 +48,8 @@
 
     if (prev) prev.disabled = current === 0;
     if (next) next.disabled = current === total - 1;
+
+    if (progress) progress.set(current + 1);
   }
 
   function goTo(index) {
@@ -109,4 +118,4 @@
   }
 
   update();
-})();
+})(window);

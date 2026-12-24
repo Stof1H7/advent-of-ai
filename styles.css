@@ -244,6 +244,213 @@ button {
 }
 
 /* ============================================================
+   PHASE PROGRESS (Home)
+   ============================================================ */
+.phase-panel {
+  margin-top: 34px;
+  width: min(780px, 100%);
+  padding: 20px 26px 22px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  border-radius: 24px;
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(var(--glass-blur)) saturate(120%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(120%);
+}
+
+.phase-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.phase-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.phase-eyebrow-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold), var(--violet));
+  box-shadow: 0 0 10px rgba(243, 179, 62, 0.6);
+}
+
+.phase-current {
+  font-size: 19px;
+  line-height: 1.35;
+  color: var(--text);
+  margin-top: 6px;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.9);
+}
+
+.phase-current em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.phase-head-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.phase-count {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(247, 242, 233, 0.2);
+  background: rgba(247, 242, 233, 0.06);
+  white-space: nowrap;
+}
+
+.phase-continue {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--gold);
+  transition: color var(--transition), transform var(--transition);
+  white-space: nowrap;
+}
+
+.phase-continue:hover {
+  color: #FFD27A;
+  transform: translateX(3px);
+}
+
+.phase-continue:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+.phase-rail {
+  position: relative;
+}
+
+.phase-rail-line {
+  position: absolute;
+  top: 17px;
+  left: 12.5%;
+  right: 12.5%;
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(247, 242, 233, 0.18);
+  overflow: visible;
+}
+
+.phase-rail-fill {
+  height: 100%;
+  width: var(--phase-fill, 0%);
+  border-radius: inherit;
+  background: linear-gradient(90deg, #F3B33E 0%, #EC5F0A 45%, #C44BB8 78%, #8C0DCE 100%);
+  box-shadow: 0 0 12px rgba(243, 179, 62, 0.45);
+  transition: width 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.phase-steps {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.phase-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  text-align: center;
+}
+
+.phase-node {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(247, 242, 233, 0.3);
+  background: rgba(24, 10, 38, 0.92);
+  color: var(--text-muted);
+  font-size: 14px;
+  font-style: italic;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  transition: transform var(--transition), background var(--transition), border-color var(--transition), color var(--transition), box-shadow var(--transition);
+}
+
+.phase-step:hover .phase-node {
+  border-color: var(--gold);
+  color: var(--text);
+  transform: scale(1.08);
+}
+
+.phase-step.is-done .phase-node {
+  border-color: rgba(243, 179, 62, 0.7);
+  background: linear-gradient(135deg, rgba(236, 95, 10, 0.72), rgba(140, 13, 206, 0.72));
+  color: #FFF7EA;
+}
+
+.phase-step.is-active .phase-node {
+  border-color: #F3B33E;
+  background: linear-gradient(135deg, #EC5F0A, #8C0DCE);
+  color: #FFFDF7;
+  transform: scale(1.12);
+  box-shadow: 0 0 0 4px rgba(243, 179, 62, 0.16), 0 0 22px rgba(236, 95, 10, 0.55);
+}
+
+.phase-step.is-active .phase-node::after {
+  content: '';
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  border: 1px solid rgba(243, 179, 62, 0.5);
+  animation: phase-pulse 2.4s ease-out infinite;
+}
+
+.phase-label {
+  font-size: 12px;
+  line-height: 1.25;
+  color: var(--text-muted);
+  max-width: 130px;
+  transition: color var(--transition);
+}
+
+.phase-step.is-done .phase-label {
+  color: #EADCF5;
+}
+
+.phase-step.is-active .phase-label {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.phase-step:focus-visible .phase-node {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+
+@keyframes phase-pulse {
+  0% { transform: scale(0.9); opacity: 0.85; }
+  100% { transform: scale(1.4); opacity: 0; }
+}
+
+/* ============================================================
    BOTTOM NAV (glass)
    ============================================================ */
 .bottom-nav {
@@ -736,6 +943,28 @@ body.is-leaving .level-dots {
     line-height: 1.65;
     max-width: 100%;
   }
+  .phase-panel {
+    margin-top: 20px;
+    padding: 14px 14px 16px;
+    border-radius: 18px;
+  }
+  .phase-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .phase-head-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .phase-current { font-size: 15px; }
+  .phase-count { font-size: 11px; padding: 5px 10px; }
+  .phase-continue { font-size: 13px; }
+  .phase-node { width: 28px; height: 28px; font-size: 12px; }
+  .phase-rail-line { top: 13px; }
+  .phase-step { gap: 8px; }
+  .phase-label { font-size: 10px; max-width: 90px; }
 
   .level-slide {
     padding: 20px 18px 112px 18px;

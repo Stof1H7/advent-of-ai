@@ -39,6 +39,41 @@
           Advent of AI je sada malých kroků, které ti ukážou, jak využít umělou inteligenci
           při tvorbě pracovních listů, materiálů a nápadů do výuky &mdash; jednoduše a vlastním tempem.
         </p>
+
+        <section class="phase-panel" id="phase-panel" aria-label="Průběh tvého adventu">
+          <div class="phase-head">
+            <div class="phase-head-left">
+              <span class="phase-eyebrow"><span class="phase-eyebrow-dot" aria-hidden="true"></span>Tvá cesta</span>
+              <p class="phase-current" id="phase-current">Právě jsi v <em id="phase-name">První krůčky</em></p>
+            </div>
+            <div class="phase-head-right">
+              <span class="phase-count" id="phase-count">Fáze 1 ze 4</span>
+              <a class="phase-continue" id="phase-continue" href="advent.html?level=1">Pokračovat <span aria-hidden="true">&#8594;</span></a>
+            </div>
+          </div>
+
+          <div class="phase-rail" id="phase-rail" style="--phase-fill: 0%">
+            <div class="phase-rail-line" aria-hidden="true"><div class="phase-rail-fill"></div></div>
+            <div class="phase-steps">
+              <button class="phase-step is-active" type="button" data-level="1" aria-current="step">
+                <span class="phase-node"><span class="phase-node-num">1</span></span>
+                <span class="phase-label">První krůčky</span>
+              </button>
+              <button class="phase-step" type="button" data-level="2">
+                <span class="phase-node"><span class="phase-node-num">2</span></span>
+                <span class="phase-label">Jasná zadání</span>
+              </button>
+              <button class="phase-step" type="button" data-level="3">
+                <span class="phase-node"><span class="phase-node-num">3</span></span>
+                <span class="phase-label">Tvoje materiály</span>
+              </button>
+              <button class="phase-step" type="button" data-level="4">
+                <span class="phase-node"><span class="phase-node-num">4</span></span>
+                <span class="phase-label">Vlastní styl</span>
+              </button>
+            </div>
+          </div>
+        </section>
       </div>
     </section>
   </main>
@@ -65,6 +100,7 @@
   </nav>
 
   <script src="particles.js"></script>
+  <script src="progress.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
