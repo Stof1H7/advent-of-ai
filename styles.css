@@ -1,26 +1,28 @@
 /* ============================================================
-   ADVENT OF AI — glassy UI on React Bits "Gradient ASCII"
-   Palette (React Bits Gradient ASCII defaults):
-     --blue: #1e3fd8
-     --ice:  #f6f8ff
-     --mist: #a5d8ff
-     --sky:  #38bdf8
+   ADVENT OF AI — glassy dark UI on black Particles background
+   Palette accents (from logo):
+      --ink:    #330072
+      --violet: #8C0DCE
+      --flame:  #EC5F0A
+      --gold:   #F3B33E
    ============================================================ */
 
 :root {
-  --blue: #1e3fd8;
-  --ice: #f6f8ff;
-  --mist: #a5d8ff;
-  --sky: #38bdf8;
-  --deep: #060d24;
+  --ink: #330072;
+  --violet: #8C0DCE;
+  --flame: #EC5F0A;
+  --gold: #F3B33E;
 
-  --text: var(--ice);
-  --text-muted: var(--mist);
+  --black: #000000;
+  --paper: #F7F2E9;
+  --text: #F7F2E9;
+  --text-muted: #D9CBE8;
+  --line: rgba(247, 242, 233, 0.16);
 
-  --glass-bg: rgba(30, 63, 216, 0.18);
-  --glass-bg-strong: rgba(30, 63, 216, 0.28);
-  --glass-border: rgba(246, 248, 255, 0.26);
-  --glass-shadow: 0 10px 30px rgba(3, 8, 30, 0.35);
+  --glass-bg: rgba(18, 8, 28, 0.76);
+  --glass-bg-strong: rgba(24, 10, 38, 0.86);
+  --glass-border: rgba(247, 242, 233, 0.24);
+  --glass-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(140, 13, 206, 0.18);
   --glass-blur: 14px;
 
   --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
@@ -39,14 +41,14 @@ html {
   text-rendering: optimizeLegibility;
   height: 100%;
   overflow: hidden;
-  background-color: var(--deep);
+  background-color: var(--black);
 }
 
 body {
   margin: 0;
   font-family: var(--font-display);
   color: var(--text);
-  background-color: var(--deep);
+  background-color: var(--black);
   height: 100%;
   min-height: 100%;
   overflow: hidden;
@@ -73,18 +75,19 @@ button {
 }
 
 /* ============================================================
-   GRADIENT ASCII BACKGROUND (shared on Home + Advent)
+   PARTICLES BACKGROUND (shared on Home + Advent)
+   React Bits "Particles" on black, orange/violet particle colors
    ============================================================ */
-.gradient-ascii-container {
+.particles-container {
   position: fixed;
   inset: -2px;
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
-  background-color: var(--deep);
+  background-color: var(--black);
 }
 
-.gradient-ascii-canvas {
+.particles-canvas {
   position: absolute;
   inset: 0;
   display: block;
@@ -100,9 +103,9 @@ button {
   inset: 0;
   z-index: 500;
   background:
-    radial-gradient(ellipse 900px 700px at 50% 30%, rgba(30, 63, 216, 0.28), transparent 70%),
-    radial-gradient(ellipse 500px 400px at 50% 60%, rgba(56, 189, 248, 0.10), transparent 70%),
-    linear-gradient(180deg, #0a1440 0%, #060d24 100%);
+    radial-gradient(ellipse 800px 600px at 28% 26%, rgba(140, 13, 206, 0.22), transparent 70%),
+    radial-gradient(ellipse 700px 560px at 72% 74%, rgba(236, 95, 10, 0.18), transparent 70%),
+    var(--black);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -118,8 +121,11 @@ button {
 .loader-inner {
   position: relative;
   text-align: center;
-  padding: 24px;
-  width: min(760px, 86vw);
+  padding: 38px 32px;
+  width: min(680px, 86vw);
+  border-radius: 30px;
+  background: linear-gradient(180deg, #FCF8F4 0%, #F3EBE2 100%);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(243, 179, 62, 0.38);
 }
 
 .loader-logo {
@@ -142,7 +148,7 @@ button {
   height: auto;
   opacity: 0;
   transform: translateY(26px) scale(0.985);
-  filter: blur(2px) brightness(0) invert(1);
+  filter: blur(2px) brightness(0.98);
   transition:
     opacity 1000ms cubic-bezier(0.22, 1, 0.36, 1),
     transform 1000ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -153,8 +159,9 @@ button {
 .loader-part.show {
   opacity: 1;
   transform: translateY(0) scale(1);
-  filter: blur(0) brightness(0) invert(1);
+  filter: blur(0) brightness(1);
 }
+
 
 /* ============================================================
    HOME (HERO)
@@ -191,9 +198,9 @@ button {
   font-weight: 500;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--mist);
+  color: var(--text-muted);
   margin: 0 0 20px 0;
-  text-shadow: 0 1px 4px rgba(6, 13, 36, 0.85), 0 0 18px rgba(6, 13, 36, 0.55);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9);
 }
 
 .hero-kicker::before {
@@ -201,7 +208,7 @@ button {
   display: inline-block;
   width: 34px;
   height: 1px;
-  background: var(--sky);
+  background: var(--gold);
   flex-shrink: 0;
 }
 
@@ -211,17 +218,17 @@ button {
   font-size: clamp(44px, 7vw, 100px);
   line-height: 0.96;
   letter-spacing: -0.035em;
-  color: var(--ice);
+  color: var(--text);
   margin: 0 0 24px 0;
   max-width: 1080px;
-  text-shadow: 0 2px 6px rgba(6, 13, 36, 0.75), 0 6px 32px rgba(6, 13, 36, 0.5);
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.95);
 }
 
 .hero-title-line { display: block; }
 
 .hero-title-line.italic-accent {
   font-style: italic;
-  color: var(--sky);
+  color: #F3B33E;
   padding-left: 0;
   margin-top: 8px;
 }
@@ -230,10 +237,10 @@ button {
   font-family: var(--font-display);
   font-size: clamp(18px, 1.9vw, 28px);
   line-height: 1.72;
-  color: var(--mist);
+  color: var(--text-muted);
   max-width: 980px;
   margin: 0;
-  text-shadow: 0 1px 4px rgba(6, 13, 36, 0.85), 0 2px 18px rgba(6, 13, 36, 0.55);
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.95);
 }
 
 /* ============================================================
@@ -266,19 +273,19 @@ button {
   align-items: center;
   gap: 6px;
   padding: 8px 10px 6px 10px;
-  color: rgba(246, 248, 255, 0.62);
+  color: #B9A9CC;
   text-decoration: none;
   transition: color var(--transition), transform var(--transition), background-color var(--transition);
   border-radius: 14px;
 }
 
 .bottom-nav-item:hover {
-  color: var(--ice);
+  color: var(--text);
   transform: translateY(-2px);
 }
 
 .bottom-nav-item.is-active {
-  color: var(--ice);
+  color: var(--gold);
 }
 
 .bottom-nav-icon {
@@ -308,7 +315,7 @@ button {
 }
 
 .bottom-nav-item:focus-visible {
-  outline: 2px solid var(--sky);
+  outline: 2px solid var(--gold);
   outline-offset: 4px;
 }
 
@@ -353,6 +360,12 @@ button {
   background: transparent;
 }
 
+/* All levels share the same fixed Particles background. */
+.level-slide::before,
+.level-slide::after {
+  content: none;
+}
+
 .level-inner {
   position: relative;
   max-width: 1240px;
@@ -379,16 +392,16 @@ button {
   font-weight: 500;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--mist);
+  color: var(--text-muted);
   margin-bottom: 16px;
-  text-shadow: 0 1px 4px rgba(6, 13, 36, 0.85), 0 0 18px rgba(6, 13, 36, 0.55);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9);
 }
 
 .level-kicker-line {
   display: inline-block;
   width: 34px;
   height: 1px;
-  background: var(--sky);
+  background: var(--gold);
   flex-shrink: 0;
 }
 
@@ -398,27 +411,27 @@ button {
   line-height: 1.02;
   font-weight: 700;
   letter-spacing: -0.03em;
-  color: var(--ice);
+  color: var(--text);
   margin: 0 0 14px 0;
-  text-shadow: 0 2px 6px rgba(6, 13, 36, 0.75), 0 6px 32px rgba(6, 13, 36, 0.5);
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.95);
 }
 
 .level-title em {
   font-style: italic;
-  color: var(--sky);
+  color: #F3B33E;
 }
 
 .level-desc {
   font-family: var(--font-display);
   font-size: clamp(17px, 1.8vw, 24px);
   line-height: 1.7;
-  color: var(--mist);
+  color: var(--text-muted);
   max-width: 820px;
   margin: 0;
-  text-shadow: 0 1px 4px rgba(6, 13, 36, 0.85), 0 2px 18px rgba(6, 13, 36, 0.55);
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.95);
 }
 
-/* Task windows (glass) */
+/* Task windows (glass, bigger, centered in middle) */
 .tasks-grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -445,20 +458,20 @@ button {
   cursor: pointer;
   border-radius: 22px;
   box-shadow: var(--glass-shadow);
-  backdrop-filter: blur(var(--glass-blur)) saturate(120%);
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(120%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(115%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(115%);
   transition: transform var(--transition), border-color var(--transition), background-color var(--transition), box-shadow var(--transition);
 }
 
 .task-card:hover {
   transform: translateY(-5px);
   background: var(--glass-bg-strong);
-  border-color: rgba(246, 248, 255, 0.5);
-  box-shadow: 0 16px 36px rgba(3, 8, 30, 0.45);
+  border-color: rgba(243, 179, 62, 0.55);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65);
 }
 
 .task-card:focus-visible {
-  outline: 2px solid var(--sky);
+  outline: 2px solid var(--gold);
   outline-offset: 4px;
 }
 
@@ -466,7 +479,7 @@ button {
   font-family: var(--font-display);
   font-size: 15px;
   font-style: italic;
-  color: var(--sky);
+  color: #F3B33E;
   line-height: 1;
 }
 
@@ -475,25 +488,26 @@ button {
   font-size: clamp(24px, 2.2vw, 32px);
   font-weight: 700;
   line-height: 1.2;
-  color: var(--ice);
+  color: var(--text);
 }
 
-/* Level accents within the React Bits blue palette */
-.theme-1 .task-card-num, .theme-1 .level-kicker-line { background-color: var(--ice); }
-.theme-1 .task-card-num { background: none; color: var(--ice); }
-.theme-1 .level-title em { color: var(--ice); }
+/* Color accent per level difficulty — bright enough for black */
+.theme-1 .task-card-num, .theme-1 .level-kicker-line { color: #F3B33E; background-color: #F3B33E; }
+.theme-1 .level-kicker-line { background-color: #F3B33E; }
+.theme-1 .task-card-num { background: none; color: #F3B33E; }
+.theme-1 .level-title em { color: #F3B33E; }
 
-.theme-2 .task-card-num { color: var(--mist); }
-.theme-2 .level-kicker-line { background-color: var(--mist); }
-.theme-2 .level-title em { color: var(--mist); }
+.theme-2 .task-card-num { color: #FF9A4D; }
+.theme-2 .level-kicker-line { background-color: #FF9A4D; }
+.theme-2 .level-title em { color: #FF9A4D; }
 
-.theme-3 .task-card-num { color: var(--sky); }
-.theme-3 .level-kicker-line { background-color: var(--sky); }
-.theme-3 .level-title em { color: var(--sky); }
+.theme-3 .task-card-num { color: #C77BFF; }
+.theme-3 .level-kicker-line { background-color: #C77BFF; }
+.theme-3 .level-title em { color: #C77BFF; }
 
-.theme-4 .task-card-num { color: #7c9cff; }
-.theme-4 .level-kicker-line { background-color: #7c9cff; }
-.theme-4 .level-title em { color: #7c9cff; }
+.theme-4 .task-card-num { color: #A56BE8; }
+.theme-4 .level-kicker-line { background-color: #A56BE8; }
+.theme-4 .level-title em { color: #A56BE8; }
 
 /* Level arrows — one glass control in the bottom-right corner */
 .level-controls {
@@ -518,15 +532,15 @@ button {
   position: relative;
   width: 52px;
   height: 52px;
-  border: 1px solid rgba(246, 248, 255, 0.26);
-  background: rgba(30, 63, 216, 0.22);
-  color: var(--ice);
+  border: 1px solid rgba(247, 242, 233, 0.26);
+  background: rgba(30, 14, 46, 0.78);
+  color: var(--text);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   border-radius: 14px;
-  box-shadow: 0 4px 14px rgba(3, 8, 30, 0.25);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
   backdrop-filter: blur(12px) saturate(120%);
   -webkit-backdrop-filter: blur(12px) saturate(120%);
   transition: transform var(--transition), background-color var(--transition), border-color var(--transition), color var(--transition), opacity var(--transition), box-shadow var(--transition);
@@ -534,22 +548,22 @@ button {
 
 .level-nav:not(:disabled):hover {
   transform: translateY(-2px) scale(1.04);
-  background: rgba(56, 189, 248, 0.28);
-  border-color: rgba(246, 248, 255, 0.55);
-  color: var(--ice);
-  box-shadow: 0 8px 20px rgba(3, 8, 30, 0.4);
+  background: rgba(140, 13, 206, 0.38);
+  border-color: rgba(243, 179, 62, 0.6);
+  color: var(--gold);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
 }
 
 .level-nav:focus-visible {
-  outline: 2px solid var(--sky);
+  outline: 2px solid var(--gold);
   outline-offset: 3px;
 }
 
 .level-nav:disabled {
   opacity: 0.38;
-  color: rgba(246, 248, 255, 0.6);
-  background: rgba(30, 63, 216, 0.08);
-  border-color: rgba(246, 248, 255, 0.14);
+  color: rgba(247, 242, 233, 0.42);
+  background: rgba(247, 242, 233, 0.06);
+  border-color: rgba(247, 242, 233, 0.14);
   box-shadow: none;
   cursor: default;
 }
@@ -576,11 +590,11 @@ button {
   z-index: 20;
   padding: 10px 14px;
   border-radius: 999px;
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
+  background: rgba(24, 10, 38, 0.8);
+  border: 1px solid rgba(247, 242, 233, 0.22);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  box-shadow: var(--glass-shadow);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
 }
 
 .level-dot {
@@ -588,7 +602,7 @@ button {
   height: 9px;
   padding: 0;
   border-radius: 50%;
-  border: 1px solid rgba(246, 248, 255, 0.45);
+  border: 1px solid rgba(247, 242, 233, 0.45);
   background: transparent;
   cursor: pointer;
   transition: transform var(--transition), background-color var(--transition), border-color var(--transition);
@@ -596,16 +610,16 @@ button {
 
 .level-dot:hover {
   transform: scale(1.2);
-  border-color: var(--sky);
+  border-color: var(--gold);
 }
 
 .level-dot.is-active {
-  background: var(--sky);
-  border-color: var(--sky);
+  background: var(--gold);
+  border-color: var(--gold);
 }
 
 .level-dot:focus-visible {
-  outline: 2px solid var(--sky);
+  outline: 2px solid var(--gold);
   outline-offset: 3px;
 }
 
@@ -619,11 +633,10 @@ button {
   pointer-events: none;
   opacity: 0;
   visibility: hidden;
-  background-color: var(--deep);
+  background-color: var(--black);
   background-image:
-    radial-gradient(ellipse 900px 700px at 15% 5%, rgba(30, 63, 216, 0.35), transparent 68%),
-    radial-gradient(ellipse 800px 700px at 85% 95%, rgba(56, 189, 248, 0.14), transparent 68%),
-    linear-gradient(180deg, #0a1440 0%, #060d24 100%);
+    radial-gradient(ellipse 900px 700px at 15% 5%, rgba(140, 13, 206, 0.22), transparent 68%),
+    radial-gradient(ellipse 800px 700px at 85% 95%, rgba(236, 95, 10, 0.18), transparent 68%);
   transition:
     opacity 560ms cubic-bezier(0.22, 1, 0.36, 1),
     visibility 560ms ease;
