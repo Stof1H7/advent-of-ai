@@ -74,29 +74,31 @@
       }, 900);
     }
 
-    // Assembled logo glides from the loader to the top-right corner logo;
-    // page content reveals at the same moment.
+    // The loader's white panel (with the assembled logo) glides into the
+    // top-right corner badge; page content reveals at the same moment.
     function flyLogoToCorner() {
-      var img = cornerLogo && cornerLogo.querySelector('img');
-      if (reduce || !logoWrap || !img) {
+      var panel = document.querySelector('.loader-inner');
+      if (reduce || !panel || !cornerLogo) {
         finishLoader();
         return;
       }
 
-      var start = logoWrap.getBoundingClientRect();
-      var target = img.getBoundingClientRect();
+      var start = panel.getBoundingClientRect();
+      var target = cornerLogo.getBoundingClientRect();
       if (!start.width || !target.width) {
         finishLoader();
         return;
       }
 
-      var dx = target.left - start.left;
-      var dy = target.top - start.top;
       var scale = target.width / start.width;
+      var dx = (target.left + target.width / 2) - (start.left + start.width * scale / 2);
+      var dy = (target.top + target.height / 2) - (start.top + start.height * scale / 2);
+      var cornerRadius = parseFloat(window.getComputedStyle(cornerLogo).borderTopLeftRadius) || 22;
+      var endRadius = cornerRadius / scale;
 
-      var flight = logoWrap.cloneNode(true);
+      var flight = panel.cloneNode(true);
       flight.id = 'logo-flight';
-      flight.className = 'logo-flight';
+      flight.className = 'loader-inner logo-flight';
       flight.removeAttribute('aria-label');
       flight.setAttribute('aria-hidden', 'true');
       flight.style.left = start.left + 'px';
@@ -104,25 +106,32 @@
       flight.style.width = start.width + 'px';
       document.body.appendChild(flight);
 
-      // Reveal content together with the flight; fade the loader backdrop away.
-      loader.classList.add('is-hidden');
+      // Hide the original panel immediately, fade the dark loader backdrop,
+      // and reveal page content together with the flight.
+      loader.classList.add('is-hidden', 'is-flying');
       document.body.classList.remove('loading');
       startEnter();
 
       window.requestAnimationFrame(function () {
         window.requestAnimationFrame(function () {
           flight.style.transform = 'translate(' + dx + 'px, ' + dy + 'px) scale(' + scale + ')';
+          flight.style.borderRadius = endRadius + 'px';
         });
       });
 
       window.setTimeout(function () {
+        flight.classList.add('is-landing');
+      }, 780);
+
+      window.setTimeout(function () {
         if (cornerLogo) cornerLogo.classList.remove('is-pending');
-      }, 620);
+        flight.style.opacity = '0';
+      }, 960);
 
       window.setTimeout(function () {
         if (flight && flight.parentNode) flight.parentNode.removeChild(flight);
         if (loader && loader.parentNode) loader.style.display = 'none';
-      }, 1180);
+      }, 1220);
     }
 
     if (reduce) {
