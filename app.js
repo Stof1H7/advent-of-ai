@@ -102,13 +102,11 @@
     var rail = document.getElementById('phase-rail');
     var nameEl = document.getElementById('phase-name');
     var countEl = document.getElementById('phase-count');
-    var continueEl = document.getElementById('phase-continue');
     var steps = Array.prototype.slice.call(panel.querySelectorAll('.phase-step'));
 
     if (rail) rail.style.setProperty('--phase-fill', fill + '%');
     if (nameEl) nameEl.textContent = progress.PHASES[current - 1].title;
     if (countEl) countEl.textContent = 'Fáze ' + current + ' ze ' + total;
-    if (continueEl) continueEl.href = 'advent.html?level=' + current;
 
     for (var i = 0; i < steps.length; i++) {
       var level = parseInt(steps[i].getAttribute('data-level'), 10) || (i + 1);
@@ -120,10 +118,6 @@
       } else {
         steps[i].removeAttribute('aria-current');
       }
-      steps[i].addEventListener('click', function (e) {
-        var target = e.currentTarget.getAttribute('data-level');
-        if (target) window.location.assign('advent.html?level=' + target);
-      });
     }
   }
 

@@ -25,7 +25,7 @@
   --glass-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(140, 13, 206, 0.18);
   --glass-blur: 14px;
 
-  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --transition: 280ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -46,7 +46,7 @@ html {
 
 body {
   margin: 0;
-  font-family: var(--font-display);
+  font-family: var(--font);
   color: var(--text);
   background-color: var(--black);
   height: 100%;
@@ -193,7 +193,7 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 14px;
-  font-family: var(--font-display);
+  font-family: var(--font);
   font-size: 13px;
   font-weight: 500;
   letter-spacing: 0.2em;
@@ -213,28 +213,27 @@ button {
 }
 
 .hero-title {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(44px, 7vw, 100px);
-  line-height: 0.96;
-  letter-spacing: -0.035em;
+  font-family: var(--font);
+  font-weight: 800;
+  font-size: clamp(48px, 7.4vw, 112px);
+  line-height: 1.02;
+  letter-spacing: -0.045em;
   color: var(--text);
   margin: 0 0 24px 0;
-  max-width: 1080px;
+  max-width: 1120px;
   text-shadow: 0 2px 16px rgba(0, 0, 0, 0.95);
 }
 
 .hero-title-line { display: block; }
 
-.hero-title-line.italic-accent {
-  font-style: italic;
+.hero-title-line.accent-line {
   color: #F3B33E;
   padding-left: 0;
-  margin-top: 8px;
+  margin-top: 6px;
 }
 
 .hero-lead {
-  font-family: var(--font-display);
+  font-family: var(--font);
   font-size: clamp(18px, 1.9vw, 28px);
   line-height: 1.72;
   color: var(--text-muted);
@@ -244,15 +243,15 @@ button {
 }
 
 /* ============================================================
-   PHASE PROGRESS (Home)
+   PHASE PROGRESS (Home) — static, large, graduated by level
    ============================================================ */
 .phase-panel {
-  margin-top: 34px;
-  width: min(780px, 100%);
-  padding: 20px 26px 22px;
+  margin-top: 42px;
+  width: min(940px, 100%);
+  padding: 30px 38px 34px;
   border: 1px solid var(--glass-border);
-  background: var(--glass-bg);
-  border-radius: 24px;
+  background: var(--glass-bg-strong);
+  border-radius: 28px;
   box-shadow: var(--glass-shadow);
   backdrop-filter: blur(var(--glass-blur)) saturate(120%);
   -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(120%);
@@ -262,80 +261,59 @@ button {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 22px;
+  gap: 20px;
+  margin-bottom: 30px;
 }
 
 .phase-eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.2em;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--text-muted);
 }
 
 .phase-eyebrow-dot {
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
   background: linear-gradient(135deg, var(--gold), var(--violet));
-  box-shadow: 0 0 10px rgba(243, 179, 62, 0.6);
+  box-shadow: 0 0 12px rgba(243, 179, 62, 0.55);
 }
 
 .phase-current {
-  font-size: 19px;
-  line-height: 1.35;
+  font-size: clamp(22px, 2.4vw, 32px);
+  font-weight: 700;
+  line-height: 1.25;
   color: var(--text);
-  margin-top: 6px;
-  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.9);
+  margin-top: 8px;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.9);
 }
 
 .phase-current em {
-  font-style: italic;
+  font-style: normal;
+  font-weight: 800;
   color: var(--gold);
 }
 
 .phase-head-right {
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
   flex-shrink: 0;
 }
 
 .phase-count {
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  color: var(--text-muted);
-  padding: 6px 12px;
-  border-radius: 999px;
-  border: 1px solid rgba(247, 242, 233, 0.2);
-  background: rgba(247, 242, 233, 0.06);
-  white-space: nowrap;
-}
-
-.phase-continue {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 14px;
+  display: inline-block;
+  font-size: 15px;
   font-weight: 700;
-  color: var(--gold);
-  transition: color var(--transition), transform var(--transition);
+  letter-spacing: 0.04em;
+  color: var(--text);
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(243, 179, 62, 0.45);
+  background: rgba(243, 179, 62, 0.12);
   white-space: nowrap;
-}
-
-.phase-continue:hover {
-  color: #FFD27A;
-  transform: translateX(3px);
-}
-
-.phase-continue:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: 4px;
-  border-radius: 6px;
 }
 
 .phase-rail {
@@ -344,22 +322,21 @@ button {
 
 .phase-rail-line {
   position: absolute;
-  top: 17px;
+  top: 29px;
   left: 12.5%;
   right: 12.5%;
-  height: 2px;
-  border-radius: 2px;
-  background: rgba(247, 242, 233, 0.18);
-  overflow: visible;
+  height: 4px;
+  border-radius: 4px;
+  background: rgba(247, 242, 233, 0.16);
 }
 
 .phase-rail-fill {
-  height: 100%;
-  width: var(--phase-fill, 0%);
+  position: absolute;
+  inset: 0;
   border-radius: inherit;
-  background: linear-gradient(90deg, #F3B33E 0%, #EC5F0A 45%, #C44BB8 78%, #8C0DCE 100%);
-  box-shadow: 0 0 12px rgba(243, 179, 62, 0.45);
-  transition: width 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  background: linear-gradient(90deg, #F3B33E 0%, #EC5F0A 33.33%, #C44BB8 66.66%, #8C0DCE 100%);
+  box-shadow: 0 0 16px rgba(236, 95, 10, 0.45);
+  clip-path: inset(0 calc(100% - var(--phase-fill, 0%)) 0 0);
 }
 
 .phase-steps {
@@ -372,82 +349,57 @@ button {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
-  padding: 0;
+  gap: 14px;
   text-align: center;
 }
 
+.phase-step[data-level="1"] { --step-color: #F3B33E; --step-ink: #2A1400; --step-ring: rgba(243, 179, 62, 0.24); --step-dim: rgba(243, 179, 62, 0.32); }
+.phase-step[data-level="2"] { --step-color: #EC5F0A; --step-ink: #FFF7F0; --step-ring: rgba(236, 95, 10, 0.26); --step-dim: rgba(236, 95, 10, 0.34); }
+.phase-step[data-level="3"] { --step-color: #C44BB8; --step-ink: #FFF5FD; --step-ring: rgba(196, 75, 184, 0.28); --step-dim: rgba(196, 75, 184, 0.36); }
+.phase-step[data-level="4"] { --step-color: #8C0DCE; --step-ink: #FFFFFF; --step-ring: rgba(140, 13, 206, 0.32); --step-dim: rgba(140, 13, 206, 0.44); }
+
 .phase-node {
-  position: relative;
-  width: 36px;
-  height: 36px;
+  width: 60px;
+  height: 60px;
   border-radius: 50%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(247, 242, 233, 0.3);
-  background: rgba(24, 10, 38, 0.92);
-  color: var(--text-muted);
-  font-size: 14px;
-  font-style: italic;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
-  transition: transform var(--transition), background var(--transition), border-color var(--transition), color var(--transition), box-shadow var(--transition);
+  border: 2px solid var(--step-dim);
+  background: rgba(24, 10, 38, 0.94);
+  color: var(--step-color);
+  font-size: 24px;
+  font-weight: 800;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.65);
 }
 
-.phase-step:hover .phase-node {
-  border-color: var(--gold);
-  color: var(--text);
-  transform: scale(1.08);
-}
-
-.phase-step.is-done .phase-node {
-  border-color: rgba(243, 179, 62, 0.7);
-  background: linear-gradient(135deg, rgba(236, 95, 10, 0.72), rgba(140, 13, 206, 0.72));
-  color: #FFF7EA;
-}
-
+.phase-step.is-done .phase-node,
 .phase-step.is-active .phase-node {
-  border-color: #F3B33E;
-  background: linear-gradient(135deg, #EC5F0A, #8C0DCE);
-  color: #FFFDF7;
-  transform: scale(1.12);
-  box-shadow: 0 0 0 4px rgba(243, 179, 62, 0.16), 0 0 22px rgba(236, 95, 10, 0.55);
+  background: var(--step-color);
+  color: var(--step-ink);
+  border-color: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 0 0 6px var(--step-ring), 0 6px 22px rgba(0, 0, 0, 0.65);
 }
 
-.phase-step.is-active .phase-node::after {
-  content: '';
-  position: absolute;
-  inset: -7px;
-  border-radius: 50%;
-  border: 1px solid rgba(243, 179, 62, 0.5);
-  animation: phase-pulse 2.4s ease-out infinite;
+.phase-step.is-active .phase-node-num {
+  font-size: 28px;
 }
 
 .phase-label {
-  font-size: 12px;
-  line-height: 1.25;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
   color: var(--text-muted);
-  max-width: 130px;
-  transition: color var(--transition);
+  max-width: 180px;
 }
 
 .phase-step.is-done .phase-label {
-  color: #EADCF5;
+  color: #F1E6FA;
 }
 
 .phase-step.is-active .phase-label {
   color: var(--text);
-  font-weight: 700;
-}
-
-.phase-step:focus-visible .phase-node {
-  outline: 2px solid var(--gold);
-  outline-offset: 4px;
-}
-
-@keyframes phase-pulse {
-  0% { transform: scale(0.9); opacity: 0.85; }
-  100% { transform: scale(1.4); opacity: 0; }
+  font-weight: 800;
 }
 
 /* ============================================================
@@ -510,7 +462,7 @@ button {
 }
 
 .bottom-nav-label {
-  font-family: var(--font-display);
+  font-family: var(--font);
   font-size: 13px;
   line-height: 1;
   font-weight: 500;
@@ -594,7 +546,7 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 14px;
-  font-family: var(--font-display);
+  font-family: var(--font);
   font-size: 13px;
   font-weight: 500;
   letter-spacing: 0.2em;
@@ -613,23 +565,24 @@ button {
 }
 
 .level-title {
-  font-family: var(--font-display);
-  font-size: clamp(38px, 5.6vw, 74px);
-  line-height: 1.02;
-  font-weight: 700;
-  letter-spacing: -0.03em;
+  font-family: var(--font);
+  font-size: clamp(42px, 6vw, 82px);
+  line-height: 1.04;
+  font-weight: 800;
+  letter-spacing: -0.04em;
   color: var(--text);
   margin: 0 0 14px 0;
   text-shadow: 0 2px 16px rgba(0, 0, 0, 0.95);
 }
 
 .level-title em {
-  font-style: italic;
+  font-style: normal;
+  font-weight: 800;
   color: #F3B33E;
 }
 
 .level-desc {
-  font-family: var(--font-display);
+  font-family: var(--font);
   font-size: clamp(17px, 1.8vw, 24px);
   line-height: 1.7;
   color: var(--text-muted);
@@ -683,17 +636,18 @@ button {
 }
 
 .task-card-num {
-  font-family: var(--font-display);
+  font-family: var(--font);
   font-size: 15px;
-  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0.08em;
   color: #F3B33E;
   line-height: 1;
 }
 
 .task-card-name {
-  font-family: var(--font-display);
+  font-family: var(--font);
   font-size: clamp(24px, 2.2vw, 32px);
-  font-weight: 700;
+  font-weight: 800;
   line-height: 1.2;
   color: var(--text);
 }
@@ -779,7 +733,7 @@ button {
   display: inline-block;
   font-size: 26px;
   line-height: 1;
-  font-family: var(--font-display);
+  font-family: var(--font);
   font-weight: 500;
   /* Optical centering of the arrow glyph inside the button */
   transform: translateY(-3px);
@@ -944,27 +898,24 @@ body.is-leaving .level-dots {
     max-width: 100%;
   }
   .phase-panel {
-    margin-top: 20px;
-    padding: 14px 14px 16px;
-    border-radius: 18px;
+    margin-top: 26px;
+    padding: 20px 16px 24px;
+    border-radius: 20px;
   }
   .phase-head {
     flex-direction: column;
     align-items: flex-start;
-    gap: 10px;
-    margin-bottom: 16px;
+    gap: 14px;
+    margin-bottom: 24px;
   }
-  .phase-head-right {
-    width: 100%;
-    justify-content: space-between;
-  }
-  .phase-current { font-size: 15px; }
-  .phase-count { font-size: 11px; padding: 5px 10px; }
-  .phase-continue { font-size: 13px; }
-  .phase-node { width: 28px; height: 28px; font-size: 12px; }
-  .phase-rail-line { top: 13px; }
-  .phase-step { gap: 8px; }
-  .phase-label { font-size: 10px; max-width: 90px; }
+  .phase-eyebrow { font-size: 12px; }
+  .phase-current { font-size: 20px; }
+  .phase-count { font-size: 13px; padding: 8px 14px; }
+  .phase-node { width: 44px; height: 44px; font-size: 18px; }
+  .phase-step.is-active .phase-node-num { font-size: 21px; }
+  .phase-rail-line { top: 21px; height: 3px; }
+  .phase-step { gap: 10px; }
+  .phase-label { font-size: 11px; max-width: 92px; }
 
   .level-slide {
     padding: 20px 18px 112px 18px;

@@ -7,7 +7,7 @@
   <meta name="description" content="Advent of AI – průvodce, který ti pomůže objevovat AI krok za krokem." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500;1,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body class="is-entering">
@@ -32,7 +32,7 @@
         <p class="hero-kicker">Advent of AI</p>
         <h1 class="hero-title" id="hero-title">
           <span class="hero-title-line">Objev, co ti</span>
-          <span class="hero-title-line italic-accent">AI může ušetřit.</span>
+          <span class="hero-title-line accent-line">AI může ušetřit.</span>
         </h1>
 
         <p class="hero-lead">
@@ -44,33 +44,32 @@
           <div class="phase-head">
             <div class="phase-head-left">
               <span class="phase-eyebrow"><span class="phase-eyebrow-dot" aria-hidden="true"></span>Tvá cesta</span>
-              <p class="phase-current" id="phase-current">Právě jsi v <em id="phase-name">První krůčky</em></p>
+              <p class="phase-current">Právě jsi v <em id="phase-name">První krůčky</em></p>
             </div>
             <div class="phase-head-right">
               <span class="phase-count" id="phase-count">Fáze 1 ze 4</span>
-              <a class="phase-continue" id="phase-continue" href="advent.html?level=1">Pokračovat <span aria-hidden="true">&#8594;</span></a>
             </div>
           </div>
 
           <div class="phase-rail" id="phase-rail" style="--phase-fill: 0%">
             <div class="phase-rail-line" aria-hidden="true"><div class="phase-rail-fill"></div></div>
             <div class="phase-steps">
-              <button class="phase-step is-active" type="button" data-level="1" aria-current="step">
+              <div class="phase-step is-active" data-level="1" aria-current="step">
                 <span class="phase-node"><span class="phase-node-num">1</span></span>
                 <span class="phase-label">První krůčky</span>
-              </button>
-              <button class="phase-step" type="button" data-level="2">
+              </div>
+              <div class="phase-step" data-level="2">
                 <span class="phase-node"><span class="phase-node-num">2</span></span>
                 <span class="phase-label">Jasná zadání</span>
-              </button>
-              <button class="phase-step" type="button" data-level="3">
+              </div>
+              <div class="phase-step" data-level="3">
                 <span class="phase-node"><span class="phase-node-num">3</span></span>
                 <span class="phase-label">Tvoje materiály</span>
-              </button>
-              <button class="phase-step" type="button" data-level="4">
+              </div>
+              <div class="phase-step" data-level="4">
                 <span class="phase-node"><span class="phase-node-num">4</span></span>
                 <span class="phase-label">Vlastní styl</span>
-              </button>
+              </div>
             </div>
           </div>
         </section>
