@@ -33,8 +33,11 @@
       alreadySeen = false;
     }
 
+    var cornerLogo = document.querySelector('.corner-logo');
+
     // Show loader only on first open in this tab/session.
     if (alreadySeen) {
+      if (cornerLogo) cornerLogo.classList.remove('is-pending');
       loader.classList.add('is-hidden');
       loader.style.display = 'none';
       document.body.classList.remove('loading');
@@ -59,7 +62,8 @@
       if (el) el.classList.add('show');
     }
 
-    function hideLoader() {
+    function finishLoader() {
+      if (cornerLogo) cornerLogo.classList.remove('is-pending');
       loader.classList.add('is-hidden');
       document.body.classList.remove('loading');
       startEnter();
@@ -70,15 +74,66 @@
       }, 900);
     }
 
+    // Assembled logo glides from the loader to the top-right corner logo;
+    // page content reveals at the same moment.
+    function flyLogoToCorner() {
+      var img = cornerLogo && cornerLogo.querySelector('img');
+      if (reduce || !logoWrap || !img) {
+        finishLoader();
+        return;
+      }
+
+      var start = logoWrap.getBoundingClientRect();
+      var target = img.getBoundingClientRect();
+      if (!start.width || !target.width) {
+        finishLoader();
+        return;
+      }
+
+      var dx = target.left - start.left;
+      var dy = target.top - start.top;
+      var scale = target.width / start.width;
+
+      var flight = logoWrap.cloneNode(true);
+      flight.id = 'logo-flight';
+      flight.className = 'logo-flight';
+      flight.removeAttribute('aria-label');
+      flight.setAttribute('aria-hidden', 'true');
+      flight.style.left = start.left + 'px';
+      flight.style.top = start.top + 'px';
+      flight.style.width = start.width + 'px';
+      document.body.appendChild(flight);
+
+      // Reveal content together with the flight; fade the loader backdrop away.
+      loader.classList.add('is-hidden');
+      document.body.classList.remove('loading');
+      startEnter();
+
+      window.requestAnimationFrame(function () {
+        window.requestAnimationFrame(function () {
+          flight.style.transform = 'translate(' + dx + 'px, ' + dy + 'px) scale(' + scale + ')';
+        });
+      });
+
+      window.setTimeout(function () {
+        if (cornerLogo) cornerLogo.classList.remove('is-pending');
+      }, 620);
+
+      window.setTimeout(function () {
+        if (flight && flight.parentNode) flight.parentNode.removeChild(flight);
+        if (loader && loader.parentNode) loader.style.display = 'none';
+      }, 1180);
+    }
+
     if (reduce) {
       reveal(top);
       reveal(bottom);
       if (logoWrap) logoWrap.classList.add('pop');
-      window.setTimeout(hideLoader, 250);
+      window.setTimeout(finishLoader, 250);
       return;
     }
 
-    // Sequence: top -> bottom -> pop -> fade out
+    // Sequence: top -> bottom -> pop -> fly into the corner + reveal content
     window.setTimeout(function () { reveal(top); }, 300);
     window.setTimeout(function () { reveal(bottom); }, 1100);
     window.setTimeout(function () {
@@ -87,7 +142,7 @@
     window.setTimeout(function () {
       if (logoWrap) logoWrap.classList.remove('pop');
     }, 2900);
-    window.setTimeout(hideLoader, 3300);
+    window.setTimeout(flyLogoToCorner, 3300);
   }
 
   function initPhasePanel() {
