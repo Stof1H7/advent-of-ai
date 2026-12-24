@@ -6,6 +6,7 @@
 (function (global) {
   'use strict';
 
+  function init() {
   var track = document.getElementById('level-track');
   var slides = Array.prototype.slice.call(document.querySelectorAll('.level-slide'));
   var prev = document.getElementById('level-prev');
@@ -15,8 +16,10 @@
 
   var progress = global.AdventProgress;
   var requested = 1;
+  var forcedLevel = false;
   if (progress) {
     var match = /(?:^|[?&])level=(\d+)/.exec(global.location.search || '');
+    forcedLevel = !!match;
     requested = match ? parseInt(match[1], 10) : progress.get();
   }
 
@@ -27,7 +30,12 @@
     return Math.max(0, Math.min(total - 1, index));
   }
 
-  function update() {
+  function adventVisible() {
+    var main = document.getElementById('advent');
+    return !main || !main.hidden;
+  }
+
+  function update(saveProgress) {
     track.style.transform = 'translateX(-' + (current * 100) + '%)';
 
     for (var i = 0; i < slides.length; i++) {
@@ -49,12 +57,12 @@
     if (prev) prev.disabled = current === 0;
     if (next) next.disabled = current === total - 1;
 
-    if (progress) progress.set(current + 1);
+    if (progress && saveProgress) progress.set(current + 1);
   }
 
   function goTo(index) {
     current = clamp(index);
-    update();
+    update(true);
   }
 
   if (prev) {
@@ -78,6 +86,7 @@
   }
 
   document.addEventListener('keydown', function (e) {
+    if (!adventVisible()) return;
     var tag = (e.target && e.target.tagName) || '';
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || e.target.isContentEditable) return;
     if (e.key === 'ArrowRight') {
@@ -107,7 +116,7 @@
     }, { passive: true });
 
     viewport.addEventListener('touchend', function () {
-      if (startX === null) return;
+      if (startX === null || !adventVisible()) return;
       if (Math.abs(deltaX) > 50) {
         if (deltaX < 0) goTo(current + 1);
         else goTo(current - 1);
@@ -117,5 +126,15 @@
     }, { passive: true });
   }
 
-  update();
+  update(forcedLevel);
+  if (global.AdventRefreshPhase) global.AdventRefreshPhase();
+  }
+
+  // Run after app.js has mounted the secondary view (both listen to DOMContentLoaded
+  // in script order, so the slider always finds #level-track on either page).
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
 })(window);

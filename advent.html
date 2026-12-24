@@ -20,7 +20,7 @@
   </div>
   <div class="page-transition" aria-hidden="true"></div>
 
-  <main class="advent-main" aria-label="Adventní úrovně">
+  <main id="advent" class="advent-main" aria-label="Adventní úrovně">
     <div class="level-viewport" id="level-viewport">
       <div class="level-track" id="level-track">
 
@@ -192,6 +192,8 @@
     </div>
   </main>
 
+  <div id="view-mount" aria-hidden="true"></div>
+
   <nav class="bottom-nav" aria-label="Spodní menu">
     <a class="bottom-nav-item" href="index.html">
       <span class="bottom-nav-icon" aria-hidden="true">
@@ -214,6 +216,7 @@
   </nav>
 
   <script src="particles.js"></script>
+  <script src="views.js"></script>
   <script src="progress.js"></script>
   <script src="app.js"></script>
   <script src="advent.js"></script>

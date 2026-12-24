@@ -81,19 +81,31 @@ button {
   position: fixed;
   top: 18px;
   right: 18px;
-  z-index: 130;
+  z-index: 450;
   width: 152px;
   padding: 12px 14px;
   border-radius: 22px;
   background: #FFFFFF;
   border: 1px solid rgba(255, 255, 255, 0.95);
-  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.95);
   display: block;
-  transition: opacity 340ms ease;
+  transition:
+    top 980ms cubic-bezier(0.22, 1, 0.36, 1),
+    left 980ms cubic-bezier(0.22, 1, 0.36, 1),
+    right 980ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 980ms cubic-bezier(0.22, 1, 0.36, 1),
+    padding 980ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 980ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 980ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 340ms ease;
 }
 
 .corner-logo.is-pending {
   opacity: 0;
+}
+
+.corner-logo.is-no-transition {
+  transition: none !important;
 }
 
 .corner-logo img {
@@ -172,7 +184,7 @@ button {
   padding: 38px 32px;
   width: min(680px, 86vw);
   border-radius: 30px;
-  background: linear-gradient(180deg, #FCF8F4 0%, #F3EBE2 100%);
+  background: #FFFFFF;
   box-shadow: 0 24px 80px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(243, 179, 62, 0.38);
 }
 
@@ -208,41 +220,6 @@ button {
   opacity: 1;
   transform: translateY(0) scale(1);
   filter: blur(0) brightness(1);
-}
-
-/* Flying white logo panel: the loader's paper badge glides and shrinks
-   into the top-right corner badge, logo included. */
-.loader.is-flying .loader-inner {
-  opacity: 0;
-  transition: none;
-}
-
-.loader-inner.logo-flight {
-  position: fixed;
-  margin: 0;
-  z-index: 600;
-  transform-origin: top left;
-  transform: translate(0, 0) scale(1);
-  pointer-events: none;
-  will-change: transform;
-  transition:
-    transform 980ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-radius 980ms cubic-bezier(0.22, 1, 0.36, 1),
-    background 300ms ease,
-    box-shadow 300ms ease,
-    opacity 220ms ease;
-}
-
-.loader-inner.logo-flight.is-landing {
-  background: #FFFFFF;
-  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.5);
-}
-
-.logo-flight .loader-part {
-  opacity: 1;
-  transform: none;
-  filter: none;
-  transition: none;
 }
 
 
@@ -869,10 +846,13 @@ button {
     visibility 560ms ease;
 }
 
-body.is-entering .page-transition,
-body.is-leaving .page-transition {
+body.is-entering .page-transition {
   opacity: 1;
   visibility: visible;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 .page-main,
@@ -888,10 +868,31 @@ body.is-entering .advent-main {
   transform: translateY(22px) scale(0.99);
 }
 
-body.is-leaving .page-main,
-body.is-leaving .advent-main {
+/* Smooth in-document view swap: content glides in/out, particles never reset. */
+.page-main.view-from-right,
+.advent-main.view-from-right {
   opacity: 0;
-  transform: translateY(-18px) scale(0.99);
+  transform: translateX(7%) scale(0.99);
+}
+
+.page-main.view-from-left,
+.advent-main.view-from-left {
+  opacity: 0;
+  transform: translateX(-7%) scale(0.99);
+}
+
+.page-main.view-exit-left,
+.advent-main.view-exit-left {
+  opacity: 0;
+  transform: translateX(-7%) scale(0.99);
+  pointer-events: none;
+}
+
+.page-main.view-exit-right,
+.advent-main.view-exit-right {
+  opacity: 0;
+  transform: translateX(7%) scale(0.99);
+  pointer-events: none;
 }
 
 .bottom-nav,
@@ -900,11 +901,8 @@ body.is-leaving .advent-main {
 }
 
 body.is-entering .bottom-nav,
-body.is-leaving .bottom-nav,
 body.is-entering .level-controls,
-body.is-leaving .level-controls,
-body.is-entering .level-dots,
-body.is-leaving .level-dots {
+body.is-entering .level-dots {
   opacity: 0;
 }
 

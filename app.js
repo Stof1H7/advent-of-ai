@@ -1,10 +1,16 @@
 /**
  * ADVENT OF AI - landing
  * - Loading screen: two logo parts appear one by one, then a subtle pop.
- * - Smooth curtain transition between Home and Advent.
+ * - The white loader badge itself flies into the top-right corner (one element,
+ *   no crossfade), revealing page content at the same moment.
+ * - Home <-> Advent switch happens inside one document so the Particles
+ *   background keeps running continuously and never resets.
  */
 (function () {
   'use strict';
+
+  var SWAP_MS = 640;
+  var swapping = false;
 
   function prefersReducedMotion() {
     return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -16,6 +22,115 @@
         document.body.classList.remove('is-entering');
       });
     });
+  }
+
+  function isAdventPath() {
+    return /(^|\/)advent\.html$/i.test(window.location.pathname || '');
+  }
+
+  function getViews() {
+    return {
+      home: document.getElementById('domov'),
+      advent: document.getElementById('advent')
+    };
+  }
+
+  function currentView(views) {
+    views = views || getViews();
+    if (views.advent && !views.advent.hidden) return 'advent';
+    if (views.home && !views.home.hidden) return 'home';
+    return null;
+  }
+
+  function syncNav(view) {
+    var items = document.querySelectorAll('.bottom-nav-item[href]');
+    for (var i = 0; i < items.length; i++) {
+      var href = (items[i].getAttribute('href') || '').toLowerCase();
+      var active = (view === 'advent' && href === 'advent.html') ||
+        (view === 'home' && href === 'index.html');
+      items[i].classList.toggle('is-active', active);
+      if (active) {
+        items[i].setAttribute('aria-current', 'page');
+      } else {
+        items[i].removeAttribute('aria-current');
+      }
+    }
+  }
+
+  function setViewImmediate(view) {
+    var views = getViews();
+    if (views.home) views.home.hidden = view !== 'home';
+    if (views.advent) views.advent.hidden = view !== 'advent';
+    syncNav(view);
+  }
+
+  function setUrlForView(view) {
+    try {
+      var url = view === 'advent' ? 'advent.html' : 'index.html';
+      if (window.history && window.history.pushState) {
+        window.history.pushState({ view: view }, '', url);
+      }
+    } catch (e) {
+      // file:// origins disallow pushState to a sibling file; view still switches
+    }
+  }
+
+  function switchView(view, pushHistory) {
+    var views = getViews();
+    var from = currentView(views);
+    if (!from || from === view || swapping) return;
+
+    var incoming = views[view];
+    var outgoing = views[from];
+    if (!incoming || !outgoing) return;
+
+    if (prefersReducedMotion()) {
+      setViewImmediate(view);
+      if (view === 'home') initPhasePanel();
+      if (pushHistory !== false) setUrlForView(view);
+      return;
+    }
+
+    swapping = true;
+    var toAdvent = view === 'advent';
+    var enterClass = toAdvent ? 'view-from-right' : 'view-from-left';
+    var exitClass = toAdvent ? 'view-exit-left' : 'view-exit-right';
+
+    incoming.hidden = false;
+    incoming.classList.add(enterClass);
+    outgoing.classList.add(exitClass);
+    // Flush the initial off-screen state before starting the transition.
+    void incoming.offsetWidth;
+
+    window.requestAnimationFrame(function () {
+      incoming.classList.remove(enterClass);
+    });
+
+    if (pushHistory !== false) setUrlForView(view);
+    syncNav(view);
+
+    window.setTimeout(function () {
+      outgoing.hidden = true;
+      outgoing.classList.remove(exitClass);
+      incoming.classList.remove(enterClass);
+      swapping = false;
+      if (view === 'home') initPhasePanel();
+    }, SWAP_MS);
+  }
+
+  function mountSecondaryView() {
+    var mount = document.getElementById('view-mount');
+    if (!mount || !window.AdventViews) return;
+
+    var primaryIsAdvent = isAdventPath();
+    var hasLevel = /(?:^|[?&])level=\d+/.exec(window.location.search || '');
+    var startOnAdvent = primaryIsAdvent || !!hasLevel;
+
+    // Always mount the view that is NOT already in this document's HTML.
+    mount.innerHTML = primaryIsAdvent ? window.AdventViews.home : window.AdventViews.advent;
+    mount.removeAttribute('aria-hidden');
+
+    setViewImmediate(startOnAdvent ? 'advent' : 'home');
   }
 
   function runLoader() {
@@ -74,9 +189,10 @@
       }, 900);
     }
 
-    // The loader's white panel (with the assembled logo) glides into the
-    // top-right corner badge; page content reveals at the same moment.
-    function flyLogoToCorner() {
+    // The corner badge itself takes over the loader's exact white panel geometry,
+    // then glides to its resting place. One single element => no double image,
+    // no crossfade, no flicker.
+    function flyBadgeToCorner() {
       var panel = document.querySelector('.loader-inner');
       if (reduce || !panel || !cornerLogo) {
         finishLoader();
@@ -84,54 +200,35 @@
       }
 
       var start = panel.getBoundingClientRect();
-      var target = cornerLogo.getBoundingClientRect();
-      if (!start.width || !target.width) {
-        finishLoader();
-        return;
-      }
+      var startRight = window.innerWidth - start.right;
 
-      var scale = target.width / start.width;
-      var dx = (target.left + target.width / 2) - (start.left + start.width * scale / 2);
-      var dy = (target.top + target.height / 2) - (start.top + start.height * scale / 2);
-      var cornerRadius = parseFloat(window.getComputedStyle(cornerLogo).borderTopLeftRadius) || 22;
-      var endRadius = cornerRadius / scale;
+      cornerLogo.classList.add('is-no-transition');
+      cornerLogo.classList.remove('is-pending');
+      cornerLogo.style.top = start.top + 'px';
+      cornerLogo.style.right = startRight + 'px';
+      cornerLogo.style.width = start.width + 'px';
+      cornerLogo.style.padding = '38px 32px';
+      cornerLogo.style.borderRadius = '30px';
+      cornerLogo.style.boxShadow = window.getComputedStyle(panel).boxShadow;
+      void cornerLogo.offsetWidth;
 
-      var flight = panel.cloneNode(true);
-      flight.id = 'logo-flight';
-      flight.className = 'loader-inner logo-flight';
-      flight.removeAttribute('aria-label');
-      flight.setAttribute('aria-hidden', 'true');
-      flight.style.left = start.left + 'px';
-      flight.style.top = start.top + 'px';
-      flight.style.width = start.width + 'px';
-      document.body.appendChild(flight);
-
-      // Hide the original panel immediately, fade the dark loader backdrop,
-      // and reveal page content together with the flight.
-      loader.classList.add('is-hidden', 'is-flying');
+      // The badge now covers the loader panel pixel for pixel; drop the loader
+      // and reveal the page content while the badge glides into the corner.
+      loader.style.display = 'none';
       document.body.classList.remove('loading');
       startEnter();
 
       window.requestAnimationFrame(function () {
         window.requestAnimationFrame(function () {
-          flight.style.transform = 'translate(' + dx + 'px, ' + dy + 'px) scale(' + scale + ')';
-          flight.style.borderRadius = endRadius + 'px';
+          cornerLogo.classList.remove('is-no-transition');
+          cornerLogo.style.top = '';
+          cornerLogo.style.right = '';
+          cornerLogo.style.width = '';
+          cornerLogo.style.padding = '';
+          cornerLogo.style.borderRadius = '';
+          cornerLogo.style.boxShadow = '';
         });
       });
-
-      window.setTimeout(function () {
-        flight.classList.add('is-landing');
-      }, 780);
-
-      window.setTimeout(function () {
-        if (cornerLogo) cornerLogo.classList.remove('is-pending');
-        flight.style.opacity = '0';
-      }, 960);
-
-      window.setTimeout(function () {
-        if (flight && flight.parentNode) flight.parentNode.removeChild(flight);
-        if (loader && loader.parentNode) loader.style.display = 'none';
-      }, 1220);
     }
 
     if (reduce) {
@@ -142,7 +239,7 @@
       return;
     }
 
-    // Sequence: top -> bottom -> pop -> fly into the corner + reveal content
+    // Sequence: top -> bottom -> pop -> badge flies into the corner + content reveals
     window.setTimeout(function () { reveal(top); }, 300);
     window.setTimeout(function () { reveal(bottom); }, 1100);
     window.setTimeout(function () {
@@ -151,7 +248,7 @@
     window.setTimeout(function () {
       if (logoWrap) logoWrap.classList.remove('pop');
     }, 2900);
-    window.setTimeout(flyLogoToCorner, 3300);
+    window.setTimeout(flyBadgeToCorner, 3300);
   }
 
   function initPhasePanel() {
@@ -185,37 +282,32 @@
     }
   }
 
-  function initPageTransitions() {
+  function initNavigation() {
     var links = document.querySelectorAll('.bottom-nav-item[href], .corner-logo[href]');
-    var current = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
-    var leaving = false;
-
     for (var i = 0; i < links.length; i++) {
       links[i].addEventListener('click', function (e) {
         if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-
-        var href = this.getAttribute('href') || '';
-        if (!href || href.toLowerCase() === current || leaving) return;
-
+        var href = (this.getAttribute('href') || '').toLowerCase();
+        var target = null;
+        if (href === 'advent.html') target = 'advent';
+        else if (href === 'index.html') target = 'home';
+        if (!target || currentView() === target) return;
         e.preventDefault();
-        if (prefersReducedMotion()) {
-          window.location.assign(href);
-          return;
-        }
-
-        leaving = true;
-        document.body.classList.add('is-leaving');
-        window.setTimeout(function () {
-          window.location.assign(href);
-        }, 480);
+        switchView(target);
       });
     }
+
+    window.addEventListener('popstate', function () {
+      switchView(isAdventPath() ? 'advent' : 'home', false);
+    });
   }
 
   function init() {
+    mountSecondaryView();
     runLoader();
     initPhasePanel();
-    initPageTransitions();
+    initNavigation();
+    window.AdventRefreshPhase = initPhasePanel;
   }
 
   if (document.readyState === 'loading') {
